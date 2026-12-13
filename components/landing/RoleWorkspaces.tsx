@@ -36,18 +36,16 @@ export function RoleWorkspaces() {
     <section
       id="workspaces"
       aria-labelledby="workspaces-heading"
-      className="relative scroll-mt-20 overflow-hidden border-y border-line bg-gradient-to-b from-[var(--lp-tint)] to-white dark:to-black"
+      className="relative scroll-mt-20 overflow-hidden border-y border-line bg-[#fafafa]"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-[22%] top-24 h-80 w-80 rounded-full bg-[var(--leaf)]/20 blur-3xl"
-      />
       <div className="shell relative grid gap-10 pt-14 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.7fr)_minmax(0,0.7fr)] lg:gap-8 lg:pt-16">
         <div className="lg:pt-6">
-          <p className="lp-label">Tailored for every role</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+            Roles
+          </p>
           <h2
             id="workspaces-heading"
-            className="lp-heading mt-3 text-[clamp(1.6rem,2.6vw,2rem)]"
+            className="mt-3 font-serif text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.12] tracking-[-0.025em] text-ink"
           >
             A workspace that works for everyone in your program.
           </h2>
@@ -82,7 +80,7 @@ export function RoleWorkspaces() {
                   onKeyDown={onTabKeyDown}
                   className={`flex flex-1 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
                     selected
-                      ? "bg-[var(--forest)] text-white"
+                      ? "bg-[#0a0a0a] text-white"
                       : "text-ink/80 hover:bg-soft"
                   }`}
                 >
@@ -123,7 +121,7 @@ export function RoleWorkspaces() {
           <ul className="mt-4 space-y-3">
             {workspace.highlights.map((item) => (
               <li key={item} className="flex gap-2.5 text-sm leading-5 text-ink/85">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--lp-green)]" strokeWidth={2.5} />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-ink" strokeWidth={2.5} />
                 {item}
               </li>
             ))}
@@ -132,7 +130,7 @@ export function RoleWorkspaces() {
             href={`/demo?role=${workspace.id}`}
             eventName="demo_role_selected"
             eventProperties={{ role: workspace.id, source: "workspaces" }}
-            className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--lp-green)]"
+            className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline-offset-4 hover:underline"
           >
             Try the {workspace.label.toLowerCase()} workspace
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -166,7 +164,7 @@ export function RoleWorkspaces() {
             <GooglePlayButton source="roles_android_row" />
             <Link
               href="/demo?device=mobile"
-              className="text-[13px] font-semibold text-[var(--lp-green)] underline-offset-4 hover:underline"
+              className="text-[13px] font-semibold text-ink underline-offset-4 hover:underline"
             >
               Try it in your browser
             </Link>
