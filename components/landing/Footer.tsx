@@ -46,12 +46,12 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="on-band-deep !bg-[var(--forest-deep)]">
-      <div className="shell py-14 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,2fr)] lg:gap-16">
+    <footer className="bg-[#0a0a0a] text-white">
+      <div className="shell py-12 lg:py-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] lg:gap-14">
           <div>
             <Brand inverse />
-            <p className="mt-5 max-w-xs text-sm leading-6 text-band-muted">
+            <p className="mt-4 max-w-xs text-sm leading-6 text-white/55">
               Mentorship and learning program operations, from the application
               form to the evidence behind the certificate.
             </p>
@@ -59,20 +59,20 @@ export function Footer() {
               href={ANDROID_APP_URL}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-mint-bright"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white"
             >
               Get it on Google Play
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
             {columns.map((column) => (
               <nav key={column.heading} aria-label={column.heading}>
-                <h2 className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-mint">
+                <h2 className="mb-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white/40">
                   {column.heading}
                 </h2>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {column.links.map((link) => {
                     const external = link.href.startsWith("http");
                     return (
@@ -86,14 +86,14 @@ export function Footer() {
                                 : "organization_signup_clicked"
                             }
                             eventProperties={{ source: "footer" }}
-                            className="text-sm text-band-muted transition-colors hover:text-band-ink"
+                            className="text-sm text-white/65 transition-colors hover:text-white"
                           >
                             {link.label}
                           </TrackedLink>
                         ) : (
                           <Link
                             href={link.href}
-                            className="text-sm text-band-muted transition-colors hover:text-band-ink"
+                            className="text-sm text-white/65 transition-colors hover:text-white"
                           >
                             {link.label}
                           </Link>
@@ -107,9 +107,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col justify-between gap-3 border-t border-band-line pt-7 text-xs text-band-muted sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-white/10 pt-5 text-xs text-white/40 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Pathment. All rights reserved.</p>
-          <p>Built around people. Designed for progress.</p>
+          <p>Mentorship programs, on one record.</p>
         </div>
       </div>
     </footer>

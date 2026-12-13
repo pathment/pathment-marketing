@@ -68,14 +68,56 @@ html.lenis.lenis-smooth {
 
 body {
   font-family: var(--font-sans);
-  background-color: #f5f8f7;
-  color: #183a37;
+  background-color: #ffffff;
+  color: #14171c;
   font-feature-settings: "cv11", "ss01";
   letter-spacing: -0.011em;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* YC-style CTAs — black primary, quiet secondary (Context / Conduit). */
+.yc-btn-primary {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 0 20px;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+.yc-btn-primary:hover {
+  background: #262626;
+}
+.yc-btn-secondary {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9999px;
+  border: 1px solid #e8e8ea;
+  padding: 0 18px;
+  background: #ffffff;
+  color: #14171c;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.yc-btn-secondary:hover {
+  border-color: #14171c;
+  background: #fafafa;
 }
 
 /* Display font: tighter tracking and balanced wrapping for headings */
@@ -226,11 +268,11 @@ section[id] {
 :root {
   color-scheme: light;
   --surface: #ffffff;
-  --canvas: #f5f8f7;
-  --soft: #edf4f0;
-  --ink: #183a37;
-  --muted: #617773;
-  --line: #dce7e3;
+  --canvas: #ffffff;
+  --soft: #f4f4f5;
+  --ink: #14171c;
+  --muted: #5f6978;
+  --line: #e8e8ea;
   --accent: #00766c;
   --hero-glow: #cde9dd;
 }

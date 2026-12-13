@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { docsSections } from "../../lib/docs/nav";
 import { APP_LOGIN_URL } from "../../lib/links";
-import { ThemeToggle } from "../landing/ThemeToggle";
 import { DocsNav } from "./DocsNav";
 import { DocsSearch } from "./DocsSearch";
 
@@ -84,7 +83,6 @@ export function DocsTopBar() {
 
         <div className="ml-auto flex flex-1 items-center justify-end gap-2 sm:gap-3">
           <DocsSearch />
-          <ThemeToggle />
           <a
             href={APP_LOGIN_URL}
             className="hidden h-9 items-center gap-1 rounded-lg bg-brand-600 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 sm:inline-flex dark:bg-brand-500 dark:hover:bg-brand-400 dark:hover:text-[#04110f]"
