@@ -206,15 +206,31 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [menuTop, setMenuTop] = useState(64);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function placeMenu() {
+      setMenuTop(headerRef.current?.getBoundingClientRect().bottom ?? 64);
+    }
+    placeMenu();
+    window.addEventListener("resize", placeMenu);
+    window.addEventListener("scroll", placeMenu, { passive: true });
+    return () => {
+      window.removeEventListener("resize", placeMenu);
+      window.removeEventListener("scroll", placeMenu);
     };
   }, [mobileOpen]);
 
@@ -279,11 +295,13 @@ export function Navbar() {
   ];
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b bg-white/90 backdrop-blur-xl transition-colors ${
-        scrolled ? "border-line" : "border-transparent"
-      }`}
-    >
+    <>
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-50 border-b bg-white/90 backdrop-blur-xl transition-colors ${
+          scrolled ? "border-line" : "border-transparent"
+        }`}
+      >
       <nav
         ref={navRef}
         aria-label="Main navigation"
@@ -345,7 +363,7 @@ export function Navbar() {
           <TrackedLink
             href={APP_LOGIN_URL}
             eventName="login_clicked"
-            className="yc-btn-secondary !h-9 !px-3.5"
+            className="yc-btn-secondary"
           >
             Sign in
           </TrackedLink>
@@ -353,10 +371,10 @@ export function Navbar() {
             href="/demo"
             eventName="demo_started"
             eventProperties={{ source: "header" }}
-            className="yc-btn-primary !h-9 !px-4 group"
+            className="yc-btn-primary group"
           >
             Explore demo
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </TrackedLink>
         </div>
 
@@ -374,11 +392,13 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+    </header>
 
       {mobileOpen ? (
         <div
           id={menuId}
-          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-surface lg:hidden"
+          style={{ top: menuTop }}
+          className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-line bg-surface lg:hidden"
         >
           <div className="shell py-6">
             {[...productMenu, ...solutionsMenu].map((group) => (
@@ -424,7 +444,7 @@ export function Navbar() {
                 eventName="demo_started"
                 eventProperties={{ source: "mobile_header" }}
                 onClick={() => setMobileOpen(false)}
-                className="btn btn-solid w-full"
+                className="yc-btn-primary w-full"
               >
                 Explore the demo
               </TrackedLink>
@@ -432,7 +452,7 @@ export function Navbar() {
                 href={APP_REGISTER_URL}
                 eventName="organization_signup_clicked"
                 onClick={() => setMobileOpen(false)}
-                className="btn btn-outline w-full"
+                className="yc-btn-secondary w-full"
               >
                 Create an organization
               </TrackedLink>
@@ -440,7 +460,7 @@ export function Navbar() {
                 href={APP_LOGIN_URL}
                 eventName="login_clicked"
                 onClick={() => setMobileOpen(false)}
-                className="btn btn-outline w-full"
+                className="yc-btn-secondary w-full"
               >
                 Sign in
               </TrackedLink>
@@ -448,6 +468,6 @@ export function Navbar() {
           </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }

@@ -81,15 +81,15 @@ body {
 /* YC-style CTAs — black primary, quiet secondary (Context / Conduit). */
 .yc-btn-primary {
   display: inline-flex;
-  height: 44px;
+  height: 36px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   border-radius: 9999px;
-  padding: 0 20px;
+  padding: 0 14px;
   background: #0a0a0a;
   color: #ffffff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -100,16 +100,16 @@ body {
 }
 .yc-btn-secondary {
   display: inline-flex;
-  height: 44px;
+  height: 36px;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   border-radius: 9999px;
   border: 1px solid #e8e8ea;
-  padding: 0 18px;
+  padding: 0 13px;
   background: #ffffff;
   color: #14171c;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;

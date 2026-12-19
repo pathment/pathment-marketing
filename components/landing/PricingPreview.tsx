@@ -163,7 +163,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
                       onClick={() => {
                         if (free) track("organization_signup_clicked", { source: "pricing_plan" });
                       }}
-                      className={`mt-5 inline-flex items-center justify-center rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
+                      className={`mt-5 inline-flex h-9 items-center justify-center rounded-full px-3.5 text-[13px] font-semibold transition-colors ${
                         featured
                           ? "bg-[#0a0a0a] text-white hover:bg-[#262626]"
                           : "border border-line text-ink hover:border-ink"

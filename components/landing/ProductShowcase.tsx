@@ -1,44 +1,45 @@
-import type { ReactNode } from "react";
-import {
-  MentorCockpitMock,
-  MenteeWeekMock,
-  ReviewQueueMock,
-} from "./ProductMocks";
+import { ProductFrame } from "./ProductFrame";
 
-const cards: Array<{
-  title: string;
-  body: string;
-  mock: ReactNode;
-  wide?: boolean;
-}> = [
+const cards = [
   {
     title: "Mentor cockpit",
     body: "Who is waiting, who needs attention, and what to review next.",
-    mock: <MentorCockpitMock />,
+    src: "/product/mentor-dashboard.png",
+    width: 1424,
+    height: 900,
+    alt: "Pathment mentor cockpit with cohort stats, review queue and next check-ins.",
+    caption: "app.pathment.me · mentor cockpit",
     wide: true,
   },
   {
     title: "Mentee this week",
     body: "Ready work, mentor queue, and one clear next task.",
-    mock: <MenteeWeekMock />,
+    src: "/product/mentee-dashboard.png",
+    width: 1424,
+    height: 900,
+    alt: "Pathment mentee week view with the next task, progress and support.",
+    caption: "app.pathment.me · this week",
   },
   {
-    title: "Review queue",
-    body: "Oldest wait first — approve or request changes on the work.",
-    mock: <ReviewQueueMock />,
+    title: "Clan review",
+    body: "Move through the clan, capture follow-ups, and leave with a plan.",
+    src: "/product/gallery/mentor-clan-review.png",
+    width: 1440,
+    height: 1100,
+    alt: "Pathment clan review showing mentee progress, attendance and work waiting for review.",
+    caption: "app.pathment.me · clan review",
   },
-];
+] as const;
 
 /**
- * Product proof built in code with demo personas (Aisha, Maya, Priya…) —
- * crisp at any size, atmospheric stage backgrounds, no blurry captures.
+ * Real Pathment screenshots from the demo workspace (Aisha, Maya, Priya).
  */
 export function ProductShowcase() {
   return (
     <section
       id="product"
       aria-labelledby="product-heading"
-      className="scroll-mt-20 border-b border-line bg-white"
+      className="scroll-mt-20 border-b border-line bg-canvas"
     >
       <div className="shell py-16 lg:py-24">
         <div className="mx-auto max-w-2xl text-center">
@@ -52,7 +53,7 @@ export function ProductShowcase() {
             The same workspace mentors and mentees open every week.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-[15px] leading-7 text-muted">
-            Previews use Pathment demo data — not a live login. Explore the full
+            Screenshots from the Pathment demo workspace. Explore the full
             walkthrough anytime.
           </p>
         </div>
@@ -61,16 +62,22 @@ export function ProductShowcase() {
           {cards.map((card) => (
             <article
               key={card.title}
-              className={card.wide ? "md:col-span-2" : undefined}
+              className={"wide" in card && card.wide ? "md:col-span-2" : undefined}
             >
-              <div className={card.wide ? "mx-auto max-w-3xl text-center" : undefined}>
+              <div className={"wide" in card && card.wide ? "mx-auto max-w-4xl text-center" : undefined}>
                 <h3 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
                   {card.title}
                 </h3>
                 <p className="mt-1 text-[14px] leading-6 text-muted">{card.body}</p>
               </div>
-              <div className={`mt-4 ${card.wide ? "mx-auto max-w-3xl" : ""}`}>
-                {card.mock}
+              <div className={`mt-4 ${"wide" in card && card.wide ? "mx-auto max-w-4xl" : ""}`}>
+                <ProductFrame
+                  src={card.src}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  title={card.caption}
+                />
               </div>
             </article>
           ))}

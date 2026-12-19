@@ -3,7 +3,7 @@ import { CountUp } from "./CountUp";
 import { proof } from "./site-content";
 
 /**
- * Early social proof — Conduit/Context pattern: real numbers under the fold,
+ * Early social proof, Conduit/Context pattern: real numbers under the fold,
  * before feature storytelling.
  */
 export function ProofBand() {
@@ -13,7 +13,7 @@ export function ProofBand() {
     <section
       id="proof"
       aria-labelledby="proof-heading"
-      className="scroll-mt-20 border-b border-line bg-white"
+      className="scroll-mt-20 border-b border-line bg-canvas"
     >
       <div className="shell py-14 lg:py-16">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
@@ -35,7 +35,7 @@ export function ProofBand() {
               {proof.featured.name}
             </h2>
             <p className="mt-3 max-w-md text-[15px] leading-6 text-muted">
-              A real fellowship on Pathment. Pathment is standalone — built for
+              A real fellowship on Pathment. Pathment is standalone, built for
               any mentor-led cohort, not just this one.
             </p>
           </div>
@@ -44,7 +44,7 @@ export function ProofBand() {
 
         <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[1rem] border border-line bg-line md:grid-cols-4">
           {proof.metrics.map((metric) => (
-            <div key={metric.label} className="bg-white px-5 py-6 sm:px-6" title={metric.note}>
+            <div key={metric.label} className="bg-surface px-5 py-6 sm:px-6" title={metric.note}>
               <dt className="sr-only">{metric.label}</dt>
               <dd>
                 <span className="numeric block text-[2.15rem] font-semibold tracking-[-0.04em] text-ink">
@@ -56,7 +56,7 @@ export function ProofBand() {
               </dd>
             </div>
           ))}
-          <div className="bg-white px-5 py-6 sm:px-6">
+          <div className="bg-surface px-5 py-6 sm:px-6">
             <dt className="sr-only">Certificates issued</dt>
             <dd>
               <span className="numeric block text-[2.15rem] font-semibold tracking-[-0.04em] text-ink">

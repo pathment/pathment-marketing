@@ -27,19 +27,19 @@ export function FinalCta() {
               href="/demo"
               eventName="demo_started"
               eventProperties={{ source: "final_cta" }}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold tracking-[-0.01em] text-[#0a0a0a] transition hover:bg-white/90"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-semibold tracking-[-0.01em] text-[#0a0a0a] transition hover:bg-white/90"
             >
-              <PlayCircle className="h-[1.1rem] w-[1.1rem]" />
+              <PlayCircle className="h-3.5 w-3.5" />
               Explore live demo
             </TrackedLink>
             <TrackedLink
               href={APP_REGISTER_URL}
               eventName="organization_signup_clicked"
               eventProperties={{ source: "final_cta" }}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-[14px] font-semibold tracking-[-0.01em] text-white transition hover:border-white/50"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-white/25 px-3.5 text-[13px] font-semibold tracking-[-0.01em] text-white transition hover:border-white/50"
             >
               Start for free
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </TrackedLink>
           </div>
 
