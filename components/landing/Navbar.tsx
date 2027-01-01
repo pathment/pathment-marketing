@@ -29,7 +29,6 @@ import {
 } from "react";
 import { APP_LOGIN_URL, APP_REGISTER_URL } from "../../lib/links";
 import { Brand } from "./Brand";
-import { ThemeToggle } from "./ThemeToggle";
 import { TrackedLink } from "./TrackedLink";
 
 interface MenuLink {
@@ -207,15 +206,31 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [menuTop, setMenuTop] = useState(64);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function placeMenu() {
+      setMenuTop(headerRef.current?.getBoundingClientRect().bottom ?? 64);
+    }
+    placeMenu();
+    window.addEventListener("resize", placeMenu);
+    window.addEventListener("scroll", placeMenu, { passive: true });
+    return () => {
+      window.removeEventListener("resize", placeMenu);
+      window.removeEventListener("scroll", placeMenu);
     };
   }, [mobileOpen]);
 
@@ -280,17 +295,19 @@ export function Navbar() {
   ];
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b bg-[var(--forest)]/95 backdrop-blur-xl dark:bg-black/85 transition-colors ${
-        scrolled ? "border-white/10" : "border-transparent"
-      }`}
-    >
+    <>
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-50 border-b bg-white/90 backdrop-blur-xl transition-colors ${
+          scrolled ? "border-line" : "border-transparent"
+        }`}
+      >
       <nav
         ref={navRef}
         aria-label="Main navigation"
         className="shell flex h-16 items-center justify-between gap-6 lg:h-18"
       >
-        <Brand scrollToTop inverse />
+        <Brand scrollToTop />
 
         <div className="hidden items-center gap-1 lg:flex">
           {triggers.map((trigger) => {
@@ -310,7 +327,7 @@ export function Navbar() {
                   aria-expanded={open}
                   onClick={() => setOpenMenu(open ? null : trigger.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    open ? "text-white" : "text-white/80 hover:text-white"
+                    open ? "text-ink bg-soft" : "text-ink/70 hover:text-ink hover:bg-soft"
                   }`}
                 >
                   {trigger.label}
@@ -322,7 +339,7 @@ export function Navbar() {
                   <div
                     onPointerEnter={cancelClose}
                     onPointerLeave={scheduleClose}
-                    className="absolute left-1/2 top-[calc(100%+0.6rem)] w-[min(46rem,calc(100vw-3rem))] -translate-x-1/2 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_80px_-40px_rgba(4,17,15,0.5)]"
+                    className="absolute left-1/2 top-[calc(100%+0.6rem)] w-[min(46rem,calc(100vw-3rem))] -translate-x-1/2 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_80px_-40px_rgba(15,23,42,0.35)]"
                   >
                     <MenuPanel groups={trigger.groups} onNavigate={() => setOpenMenu(null)} />
                   </div>
@@ -335,19 +352,18 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-ink/70 transition-colors hover:bg-soft hover:text-ink"
             >
               {item.label}
             </Link>
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle tone="dark" />
+        <div className="hidden items-center gap-2.5 lg:flex">
           <TrackedLink
             href={APP_LOGIN_URL}
             eventName="login_clicked"
-            className="rounded-lg border border-white/45 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/5"
+            className="yc-btn-secondary"
           >
             Sign in
           </TrackedLink>
@@ -355,15 +371,14 @@ export function Navbar() {
             href="/demo"
             eventName="demo_started"
             eventProperties={{ source: "header" }}
-            className="lp-btn-leaf !py-2.5 group"
+            className="yc-btn-primary group"
           >
-            Explore live demo
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            Explore demo
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </TrackedLink>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle tone="dark" />
           <button
             ref={toggleRef}
             type="button"
@@ -371,17 +386,19 @@ export function Navbar() {
             aria-controls={menuId}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 text-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line text-ink"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>
+    </header>
 
       {mobileOpen ? (
         <div
           id={menuId}
-          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-surface lg:hidden"
+          style={{ top: menuTop }}
+          className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-line bg-surface lg:hidden"
         >
           <div className="shell py-6">
             {[...productMenu, ...solutionsMenu].map((group) => (
@@ -427,7 +444,7 @@ export function Navbar() {
                 eventName="demo_started"
                 eventProperties={{ source: "mobile_header" }}
                 onClick={() => setMobileOpen(false)}
-                className="btn btn-solid w-full"
+                className="yc-btn-primary w-full"
               >
                 Explore the demo
               </TrackedLink>
@@ -435,7 +452,7 @@ export function Navbar() {
                 href={APP_REGISTER_URL}
                 eventName="organization_signup_clicked"
                 onClick={() => setMobileOpen(false)}
-                className="btn btn-outline w-full"
+                className="yc-btn-secondary w-full"
               >
                 Create an organization
               </TrackedLink>
@@ -443,7 +460,7 @@ export function Navbar() {
                 href={APP_LOGIN_URL}
                 eventName="login_clicked"
                 onClick={() => setMobileOpen(false)}
-                className="btn btn-outline w-full"
+                className="yc-btn-secondary w-full"
               >
                 Sign in
               </TrackedLink>
@@ -451,6 +468,6 @@ export function Navbar() {
           </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }

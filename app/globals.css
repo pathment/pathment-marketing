@@ -68,14 +68,56 @@ html.lenis.lenis-smooth {
 
 body {
   font-family: var(--font-sans);
-  background-color: #f5f8f7;
-  color: #183a37;
+  background-color: #ffffff;
+  color: #14171c;
   font-feature-settings: "cv11", "ss01";
   letter-spacing: -0.011em;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* YC-style CTAs — brand-green primary, quiet secondary (Context / Conduit). */
+.yc-btn-primary {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9999px;
+  padding: 0 14px;
+  background: var(--color-brand-600);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+.yc-btn-primary:hover {
+  background: var(--color-brand-700);
+}
+.yc-btn-secondary {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  padding: 0 13px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.yc-btn-secondary:hover {
+  border-color: var(--color-brand-600);
+  background: #ffffff;
 }
 
 /* Display font: tighter tracking and balanced wrapping for headings */
@@ -226,11 +268,11 @@ section[id] {
 :root {
   color-scheme: light;
   --surface: #ffffff;
-  --canvas: #f5f8f7;
-  --soft: #edf4f0;
-  --ink: #183a37;
-  --muted: #617773;
-  --line: #dce7e3;
+  --canvas: #ffffff;
+  --soft: #f2f6f4;
+  --ink: #10201d;
+  --muted: #586762;
+  --line: #e1e8e5;
   --accent: #00766c;
   --hero-glow: #cde9dd;
 }

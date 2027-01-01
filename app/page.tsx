@@ -6,6 +6,7 @@ import { HomeFaq } from "../components/landing/HomeFaq";
 import { Journey } from "../components/landing/Journey";
 import { Navbar } from "../components/landing/Navbar";
 import { PricingPreview } from "../components/landing/PricingPreview";
+import { ProductShowcase } from "../components/landing/ProductShowcase";
 import { ProofBand } from "../components/landing/ProofBand";
 import { ReplaceStack } from "../components/landing/ReplaceStack";
 import { RoleWorkspaces } from "../components/landing/RoleWorkspaces";
@@ -58,6 +59,7 @@ export default async function HomePage() {
             bookends the page: the hero and the closing call to action. */}
         <Hero />
         <ProofBand />
+        <ProductShowcase />
         <ReplaceStack />
         <Journey />
         <RoleWorkspaces />

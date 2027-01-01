@@ -94,18 +94,12 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      data-theme="light"
       suppressHydrationWarning
       // Font variables live on <html> so the theme tokens defined on :root
       // (--font-sans, --font-display, ...) can resolve them.
       className={`${inter.variable} ${sora.variable} ${instrumentSerif.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("pathment-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{document.documentElement.dataset.theme="light"}`,
-          }}
-        />
-      </head>
       <body suppressHydrationWarning>
         <a
           href="#main-content"
