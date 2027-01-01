@@ -71,12 +71,12 @@ function PolicySection({
         </span>
         <h2
           id={`${id}-title`}
-          className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+          className="text-2xl font-semibold text-ink sm:text-3xl"
         >
           {title}
         </h2>
       </div>
-      <div className="space-y-5 text-[15px] leading-7 text-muted sm:text-base sm:leading-8">
+      <div className="space-y-5 text-base leading-7 text-muted sm:leading-8">
         {children}
       </div>
     </section>
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
                 <ShieldCheck size={15} aria-hidden="true" />
                 Privacy at Pathment
               </div>
-              <h1 className="font-display text-4xl leading-[1.08] font-semibold tracking-[-0.045em] text-ink sm:text-6xl">
+              <h1 className="text-hero text-ink">
                 Your work is personal.
                 <br />
                 <span className="text-accent">We treat it that way.</span>
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-accent">
                   <EyeOff size={19} aria-hidden="true" />
                 </div>
-                <p className="font-display text-lg font-semibold text-ink">
+                <p className="text-lg font-semibold text-ink">
                   No advertising business model
                 </p>
               </div>
@@ -188,7 +188,7 @@ export default function PrivacyPage() {
                   className="rounded-2xl border border-line bg-surface p-6"
                 >
                   <Icon size={21} className="text-accent" aria-hidden="true" />
-                  <h3 className="mt-5 font-display text-base font-semibold text-ink">
+                  <h3 className="mt-5 text-card-title  text-ink">
                     {title}
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-muted">{body}</p>
@@ -211,7 +211,7 @@ export default function PrivacyPage() {
                       href={`#${id}`}
                       className="group flex gap-3 border-l border-transparent py-2 pl-4 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
                     >
-                      <span className="font-mono text-[10px] text-muted/70">
+                      <span className="font-mono text-2xs text-muted/70">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span>{label}</span>
@@ -336,7 +336,7 @@ export default function PrivacyPage() {
                 selected workspace working. We do not currently use the
                 marketing site to run third-party advertising trackers.
               </p>
-              <h3 className="font-display text-lg font-semibold text-ink">
+              <h3 className="text-lg font-semibold text-ink">
                 Where it comes from
               </h3>
               <p>
@@ -430,7 +430,7 @@ export default function PrivacyPage() {
               <div className="rounded-2xl border border-line bg-soft p-6">
                 <div className="flex items-center gap-3 text-ink">
                   <Bot size={21} aria-hidden="true" />
-                  <h3 className="font-display font-semibold">
+                  <h3 className="font-semibold">
                     Assistance, not silent authority
                   </h3>
                 </div>
@@ -672,7 +672,7 @@ export default function PrivacyPage() {
                     <span className="block text-xs font-medium text-white/70">
                       Privacy requests
                     </span>
-                    <span className="mt-0.5 block font-display text-lg font-semibold">
+                    <span className="mt-0.5 block text-lg font-semibold">
                       hello@pathment.me
                     </span>
                   </span>

@@ -73,11 +73,11 @@ export default function ApiIndexPage() {
               >
                 <span className="flex min-w-0 items-center gap-2.5 sm:w-[22rem] sm:shrink-0">
                   <MethodBadge method={endpoint.method} />
-                  <code className="!border-0 !bg-transparent !p-0 font-mono text-[0.84rem] text-[var(--docs-heading)]">
+                  <code className="!border-0 !bg-transparent !p-0 font-mono text-xs text-[var(--docs-heading)]">
                     {endpoint.path}
                   </code>
                 </span>
-                <span className="min-w-0 text-[0.9rem] leading-6 text-muted">{endpoint.does}</span>
+                <span className="min-w-0 text-sm leading-6 text-muted">{endpoint.does}</span>
               </Link>
             </li>
           ))}
@@ -99,8 +99,8 @@ export default function ApiIndexPage() {
               href={object.href}
               className="docs-plain rounded-xl border border-line bg-surface p-4 no-underline transition-colors hover:border-brand-400/60 hover:bg-soft"
             >
-              <span className="font-mono text-[0.9rem] font-semibold text-[var(--docs-heading)]">{object.name}</span>
-              <span className="mt-1 block text-[0.875rem] leading-6 text-muted">{object.does}</span>
+              <span className="font-mono text-sm font-semibold text-[var(--docs-heading)]">{object.name}</span>
+              <span className="mt-1 block text-sm leading-6 text-muted">{object.does}</span>
             </Link>
           ))}
         </div>

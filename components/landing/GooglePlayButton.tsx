@@ -51,10 +51,10 @@ export function GooglePlayButton({ source, tone = "badge", className = "" }: Pro
         <FaGooglePlay className="h-5 w-5 shrink-0" aria-hidden />
       )}
       <span className="flex flex-col text-left leading-none">
-        <span className="text-[10px] font-medium uppercase tracking-[0.08em] opacity-80">
+        <span className="text-2xs font-medium uppercase tracking-[0.08em] opacity-80">
           Get it on
         </span>
-        <span className="mt-1 text-[19px] font-medium tracking-tight">Google Play</span>
+        <span className="mt-1 text-lg font-medium tracking-tight">Google Play</span>
       </span>
     </a>
   );

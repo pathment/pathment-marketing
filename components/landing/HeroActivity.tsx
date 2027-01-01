@@ -57,10 +57,10 @@ export function HeroActivity() {
       className="w-[19.5rem] rounded-2xl border border-black/5 bg-white/95 p-4 text-left shadow-[0_30px_70px_-30px_rgba(4,30,22,0.75)] backdrop-blur dark:border-white/10 dark:bg-[#0b0d0c]/95"
     >
       <div className="flex items-center justify-between">
-        <p className="text-[12px] font-semibold text-[#0f241d] dark:text-white">
+        <p className="text-2xs font-semibold text-[#0f241d] dark:text-white">
           Live in your program
         </p>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#17784b] dark:text-[var(--leaf)]">
+        <span className="inline-flex items-center gap-1.5 text-2xs font-medium text-[#17784b] dark:text-[var(--leaf)]">
           <span className="lp-live-dot h-1.5 w-1.5 rounded-full bg-current" />
           Today
         </span>
@@ -83,17 +83,17 @@ export function HeroActivity() {
               className="h-8 w-8 shrink-0 rounded-full object-cover"
             />
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0f241d] dark:text-white">
+              <p className="flex items-center gap-1.5 text-2xs font-semibold text-[#0f241d] dark:text-white">
                 {event.name}
-                <span className={`rounded-full px-1.5 py-px text-[9px] font-bold uppercase tracking-wide ${event.tone}`}>
+                <span className={`rounded-full px-1.5 py-px text-2xs font-bold uppercase tracking-wide ${event.tone}`}>
                   {event.role}
                 </span>
               </p>
-              <p className="mt-0.5 text-[11.5px] leading-4 text-[#4b5f57] dark:text-white/65">
+              <p className="mt-0.5 text-2xs leading-4 text-[#4b5f57] dark:text-white/65">
                 {event.action}
               </p>
             </div>
-            <span className="numeric text-[10px] text-[#4b5f57]/70 dark:text-white/40">
+            <span className="numeric text-2xs text-[#4b5f57]/70 dark:text-white/40">
               {event.time}
             </span>
           </li>

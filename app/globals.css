@@ -1,14 +1,10 @@
 @import "tailwindcss";
+@import "./typography.css";
 
 /* `dark:` follows the site toggle (data-theme), not only the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), "Sora", ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "JetBrains Mono", monospace;
-  --font-serif: var(--font-serif), "Instrument Serif", ui-serif, Georgia, serif;
-
   --color-brand-50: #effaf7;
   --color-brand-100: #d4f2e9;
   --color-brand-200: #abe3d6;
@@ -89,7 +85,7 @@ body {
   padding: 0 14px;
   background: var(--color-brand-600);
   color: #ffffff;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -109,7 +105,7 @@ body {
   padding: 0 13px;
   background: #ffffff;
   color: var(--ink);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -118,19 +114,6 @@ body {
 .yc-btn-secondary:hover {
   border-color: var(--color-brand-600);
   background: #ffffff;
-}
-
-/* Display font: tighter tracking and balanced wrapping for headings */
-.font-display {
-  letter-spacing: -0.025em;
-  font-feature-settings: normal;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance;
 }
 
 .grid-pattern {
@@ -192,12 +175,11 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  font-family: var(--font-mono);
   color: #00766c;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
   text-transform: uppercase;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 .eyebrow::before {
   content: "";
@@ -207,12 +189,11 @@ section[id] {
   opacity: 0.5;
 }
 .section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.045em;
   color: #072e2a;
+  font-size: var(--text-section);
+  font-weight: var(--text-section--font-weight);
+  line-height: var(--text-section--line-height);
+  letter-spacing: var(--text-section--letter-spacing);
 }
 .primary-button,
 .secondary-button {
@@ -222,7 +203,7 @@ section[id] {
   gap: 10px;
   padding: 15px 23px;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   transition:
     background-color 0.2s,
@@ -482,22 +463,25 @@ body {
 .display-xl,
 .display-lg,
 .display-md {
-  font-family: var(--font-display);
-  font-weight: 600;
   color: var(--ink);
   text-wrap: balance;
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  letter-spacing: var(--text-2xl--letter-spacing);
 }
 
 .display-xl {
-  font-size: clamp(2.9rem, 6.6vw, 6rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: var(--text-hero);
+  font-weight: var(--text-hero--font-weight);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--text-hero--letter-spacing);
 }
 
 .display-lg {
-  font-size: clamp(2.2rem, 4.4vw, 3.9rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  font-size: var(--text-section);
+  font-weight: var(--text-section--font-weight);
+  line-height: var(--text-section--line-height);
+  letter-spacing: var(--text-section--letter-spacing);
 }
 
 .display-md {
@@ -506,13 +490,8 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* The one editorial flourish: a serif italic for the word that carries the
-   claim. Used sparingly — hero, section turns, and pull quotes only. */
+/* The word that carries the claim: same font, accent colour. */
 .accent-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.015em;
   color: var(--accent);
 }
 
@@ -521,22 +500,21 @@ body {
 }
 
 .lede {
-  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
-  line-height: 1.68;
   color: var(--muted);
   text-wrap: pretty;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
 }
 
 .label {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .label::before {
@@ -598,7 +576,7 @@ body {
   padding: 0.95rem 1.5rem;
   border-radius: 0.75rem;
   border: 1px solid transparent;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -611,7 +589,7 @@ body {
 
 .btn-lg {
   padding: 1.1rem 1.75rem;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .btn-solid {
@@ -946,22 +924,20 @@ body {
   display: inline-flex;
   align-items: baseline;
   gap: 0.45em;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(167, 221, 208, 0.75);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
   text-wrap: balance;
   color: #ffffff;
+  font-size: var(--text-hero);
+  font-weight: var(--text-hero--font-weight);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--text-hero--letter-spacing);
 }
 
 .hero-title .accent-serif {
@@ -969,14 +945,14 @@ body {
 }
 
 .hero-sub {
-  font-size: clamp(1rem, 1.3vw, 1.18rem);
-  line-height: 1.6;
   color: rgba(226, 240, 236, 0.66);
   text-wrap: pretty;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
 }
 
 .hero-note {
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   color: rgba(226, 240, 236, 0.42);
 }
 
@@ -1239,25 +1215,20 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--lp-green);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
-/*
- * Typography rule: every section heading (h2) on the page uses this serif.
- * The hero and the closing call to action are the two bookends and use the
- * sans display face; card titles, steps and UI text are always sans.
- */
 .lp-heading {
-  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
-  font-weight: 700;
   color: var(--ink);
-  letter-spacing: -0.02em;
-  line-height: 1.12;
   text-wrap: balance;
+  font-size: var(--text-section);
+  font-weight: var(--text-section--font-weight);
+  line-height: var(--text-section--line-height);
+  letter-spacing: var(--text-section--letter-spacing);
 }
 
 .lp-forest {
@@ -1283,8 +1254,8 @@ body {
   background: var(--leaf);
   color: var(--leaf-ink);
   padding: 0.85rem 1.4rem;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   transition: background-color 180ms, transform 180ms;
@@ -1304,7 +1275,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.55);
   color: #ffffff;
   padding: 0.85rem 1.4rem;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;

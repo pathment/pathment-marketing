@@ -23,10 +23,10 @@ export default function ChangelogPage() {
       <main id="main-content" className="lp-bg">
         <div className="shell max-w-3xl py-16 lg:py-24">
           <p className="lp-label">Changelog</p>
-          <h1 className="lp-heading mt-3 text-[clamp(2rem,4vw,2.8rem)]">
+          <h1 className="lp-heading mt-3">
             Built every week, with the programs that use it.
           </h1>
-          <p className="mt-4 text-[15px] leading-7 text-muted">
+          <p className="mt-4 text-base leading-7 text-muted">
             What shipped recently for admins, mentors and mentees. Every change
             lands in the live product and the demo.
           </p>
@@ -40,10 +40,10 @@ export default function ChangelogPage() {
                     index === 0 ? "lp-pulse-ring bg-[var(--lp-green)]" : "bg-line"
                   }`}
                 />
-                <p className="numeric text-[12px] font-medium uppercase tracking-[0.12em] text-muted">
+                <p className="numeric text-2xs font-medium uppercase tracking-[0.12em] text-muted">
                   {item.date}
                 </p>
-                <p className="mt-1.5 flex items-start gap-2 text-[16px] font-medium leading-6 text-ink">
+                <p className="mt-1.5 flex items-start gap-2 text-base font-medium leading-6 text-ink">
                   <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--lp-green)]" />
                   {item.title}
                 </p>

@@ -14,11 +14,11 @@ export function FinalCta() {
         <div className="rounded-[1.5rem] bg-brand-950 px-6 py-14 text-center sm:px-10 lg:py-16">
           <h2
             id="final-cta-heading"
-            className="mx-auto max-w-[14ch] font-serif text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.03em] text-white"
+            className="text-section mx-auto max-w-[14ch] text-white"
           >
             Your next cohort deserves a better way to run.
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-[15px] leading-6 text-white/65">
+          <p className="mx-auto mt-4 max-w-md text-base leading-6 text-white/65">
             Bring admissions, roadmaps, reviews and certificates onto one record.
           </p>
 
@@ -27,7 +27,7 @@ export function FinalCta() {
               href="/demo"
               eventName="demo_started"
               eventProperties={{ source: "final_cta" }}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-semibold tracking-[-0.01em] text-brand-950 transition hover:bg-white/90"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-semibold tracking-[-0.01em] text-brand-950 transition hover:bg-white/90"
             >
               <PlayCircle className="h-3.5 w-3.5" />
               Explore live demo
@@ -36,14 +36,14 @@ export function FinalCta() {
               href={APP_REGISTER_URL}
               eventName="organization_signup_clicked"
               eventProperties={{ source: "final_cta" }}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-white/25 px-3.5 text-[13px] font-semibold tracking-[-0.01em] text-white transition hover:border-white/50"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-white/25 px-3.5 text-sm font-semibold tracking-[-0.01em] text-white transition hover:border-white/50"
             >
               Start for free
               <ArrowUpRight className="h-3.5 w-3.5" />
             </TrackedLink>
           </div>
 
-          <p className="mt-6 text-[13px] text-white/50">
+          <p className="mt-6 text-xs text-white/50">
             Prefer to talk first?{" "}
             <Link
               href="/contact"

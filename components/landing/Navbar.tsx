@@ -172,7 +172,7 @@ function MenuPanel({ groups, onNavigate }: { groups: MenuGroup[]; onNavigate: ()
     <div className="grid gap-8 p-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:p-7">
       {groups.map((group) => (
         <div key={group.heading}>
-          <p className="label label-plain mb-4 text-[10px]">{group.heading}</p>
+          <p className="label label-plain mb-4 text-2xs">{group.heading}</p>
           <ul className="grid gap-1 sm:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
             {group.links.map((link) => (
               <li key={`${group.heading}-${link.label}`}>
@@ -403,7 +403,7 @@ export function Navbar() {
           <div className="shell py-6">
             {[...productMenu, ...solutionsMenu].map((group) => (
               <div key={group.heading} className="mb-7">
-                <p className="label label-plain mb-3 text-[10px]">{group.heading}</p>
+                <p className="label label-plain mb-3 text-2xs">{group.heading}</p>
                 <ul className="space-y-0.5">
                   {group.links.map((link) => (
                     <li key={`${group.heading}-m-${link.label}`}>

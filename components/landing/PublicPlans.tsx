@@ -228,9 +228,9 @@ export function PublicPlans({
             key={plan.id}
             className={`relative flex flex-col overflow-hidden p-6 lg:p-7 ${index ? "border-t border-line md:border-l xl:border-t-0" : ""} ${featured ? "bg-[linear-gradient(155deg,#0b514a_0%,#073d3b_60%,#062d29_100%)] text-white" : "bg-surface text-ink"}`}
           >
-            {featured ? <div className="absolute right-5 top-5 rounded-full bg-[#8fe0ca] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.14em] text-[#073d3b]">Most popular</div> : null}
+            {featured ? <div className="absolute right-5 top-0 rounded-b-lg bg-[#8fe0ca] px-3 py-1 text-2xs font-semibold uppercase tracking-[.08em] text-[#073d3b]">Most popular</div> : null}
             <p
-              className={`mb-5 text-[10px] font-semibold uppercase tracking-[.15em] ${featured ? "text-[#b9deca]" : "text-accent"}`}
+              className={`mb-5 text-2xs font-semibold uppercase tracking-[.15em] ${featured ? "text-[#b9deca]" : "text-accent"}`}
             >
               {free
                 ? "Start a pilot"
@@ -240,14 +240,14 @@ export function PublicPlans({
                     ? "For institutions"
                     : "For training providers"}
             </p>
-            <div className="flex items-end justify-between gap-3"><h2 className="text-2xl font-semibold tracking-tight">{plan.name}</h2><span className={`font-mono text-[10px] ${featured ? "text-white/35" : "text-muted"}`}>0{index + 1}</span></div>
+            <div className="flex items-end justify-between gap-3"><h2 className="text-2xl font-semibold tracking-tight">{plan.name}</h2><span className={`font-mono text-2xs ${featured ? "text-white/35" : "text-muted"}`}>0{index + 1}</span></div>
             <p
               className={`mt-3 min-h-16 md:min-h-24 lg:min-h-16 text-sm leading-6 ${featured ? "text-white/70" : "text-muted"}`}
             >
               {plan.description}
             </p>
             <div className="my-7">
-              <p className={`font-display font-semibold tracking-tight ${contract ? "text-3xl" : "text-4xl lg:text-[2.6rem]"}`}>
+              <p className={`font-semibold tracking-tight ${contract ? "text-3xl" : "text-4xl"}`}>
                 {price.amount}
               </p>
               <p

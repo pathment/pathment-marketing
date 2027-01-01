@@ -28,7 +28,7 @@ export function Brand({
       href={href}
       aria-label="Pathment home"
       onClick={handleClick}
-      className={`inline-flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight ${inverse ? "text-white" : "text-ink"}`}
+      className={`inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight ${inverse ? "text-white" : "text-ink"}`}
     >
       <Image
         src="/logo-mark.svg"

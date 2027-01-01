@@ -24,7 +24,7 @@ export function Hero() {
       <div className="shell relative pt-16 text-center sm:pt-20 lg:pt-24">
         <a
           href="#proof"
-          className="group inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-[13px] font-medium text-ink/80 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition hover:border-ink/20"
+          className="group inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink/80 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition hover:border-ink/20"
         >
           <Image
             src="/brand/dev-weekends.png"
@@ -41,11 +41,11 @@ export function Hero() {
           <ArrowUpRight className="h-3.5 w-3.5 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
 
-        <h1 className="mx-auto mt-7 max-w-[16ch] font-serif text-[clamp(2.6rem,6vw,4.5rem)] font-normal leading-[1.05] tracking-[-0.03em] text-ink sm:max-w-[18ch]">
+        <h1 className="text-hero mx-auto mt-7 max-w-[16ch] text-ink sm:max-w-[18ch]">
           Mentorship programs that deliver.
         </h1>
 
-        <p className="mx-auto mt-5 max-w-[38ch] text-[1.05rem] leading-7 text-muted sm:text-lg">
+        <p className="mx-auto mt-5 max-w-[38ch] text-base leading-7 text-muted sm:text-lg">
           Applications to certificates on one record, for the people running
           the cohort and the people inside it.
         </p>
@@ -71,7 +71,7 @@ export function Hero() {
           </TrackedLink>
         </div>
 
-        <p className="mt-4 text-balance text-[13px] text-muted">
+        <p className="mt-4 text-balance text-xs text-muted">
           Free Community plan · No card · Demo without signing up
         </p>
 

@@ -52,13 +52,13 @@ export function DocsTopBar() {
           <Link
             href="/"
             aria-label="Pathment home"
-            className="inline-flex items-center gap-2 font-display text-[1.1rem] font-semibold tracking-tight text-ink"
+            className="inline-flex items-center gap-2 text-lg font-semibold text-ink"
           >
             <Image src="/logo-mark.svg" alt="" width={28} height={28} priority />
             <span className="hidden min-[400px]:inline">Pathment</span>
           </Link>
           <span className="h-5 w-px bg-line" aria-hidden />
-          <Link href="/docs" className="text-[0.95rem] font-medium text-muted hover:text-ink">
+          <Link href="/docs" className="text-base font-medium text-muted hover:text-ink">
             Docs
           </Link>
         </div>
@@ -107,7 +107,7 @@ export function DocsTopBar() {
                   <Link
                     href={section.href}
                     onClick={() => setDrawerOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-[0.95rem] font-semibold text-ink hover:bg-soft"
+                    className="block rounded-lg px-3 py-2 text-base font-semibold text-ink hover:bg-soft"
                   >
                     {section.label}
                   </Link>
@@ -116,7 +116,7 @@ export function DocsTopBar() {
               <li>
                 <a
                   href={APP_LOGIN_URL}
-                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-[0.95rem] font-semibold text-accent hover:bg-soft"
+                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-base font-semibold text-accent hover:bg-soft"
                 >
                   Sign in <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </a>

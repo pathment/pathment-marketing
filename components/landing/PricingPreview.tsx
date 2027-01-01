@@ -61,12 +61,12 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
       <div className="shell py-14 lg:py-20">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+            <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">
               Pricing
             </p>
             <h2
               id="pricing-heading"
-              className="mt-3 font-serif text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.1] tracking-[-0.025em] text-ink"
+              className="text-section mt-3 text-ink"
             >
               Simple, transparent pricing for programs of any size.
             </h2>
@@ -78,7 +78,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
           </div>
           <ul className="space-y-2 lg:justify-self-end">
             {assurances.map((item) => (
-              <li key={item} className="flex gap-2 text-[13px] leading-5 text-ink/80">
+              <li key={item} className="flex gap-2 text-xs leading-5 text-ink/80">
                 <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.75} />
                 {item}
               </li>
@@ -127,31 +127,31 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="flex items-center gap-2 text-[15px] font-semibold text-ink">
+                      <h3 className="flex items-center gap-2 text-card-title  text-ink">
                         <Icon className="h-[1.05rem] w-[1.05rem] text-ink" />
                         {plan.name}
                       </h3>
                       {featured ? (
-                        <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-2xs font-semibold text-white">
                           Most popular
                         </span>
                       ) : null}
                     </div>
 
                     <p className="mt-3">
-                      <span className={`font-semibold tracking-tight text-ink ${contract ? "text-[1.35rem]" : "text-[1.75rem]"}`}>
+                      <span className={`font-semibold tracking-tight text-ink ${contract ? "text-xl" : "text-2xl"}`}>
                         {price.amount}
                       </span>{" "}
                       <span className="text-xs text-muted">{price.unit}</span>
                     </p>
-                    <p className="min-h-5 text-[11.5px] text-muted">{price.note}</p>
-                    <p className="mt-2 min-h-10 text-[13px] leading-5 text-muted">
+                    <p className="min-h-5 text-2xs text-muted">{price.note}</p>
+                    <p className="mt-2 min-h-10 text-xs leading-5 text-muted">
                       {plan.description}
                     </p>
 
                     <ul className="mt-3 flex-1 space-y-2">
                       {highlights(plan).map((line) => (
-                        <li key={line} className="flex gap-2 text-[13px] text-ink/85">
+                        <li key={line} className="flex gap-2 text-xs text-ink/85">
                           <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.75} />
                           {line}
                         </li>
@@ -163,7 +163,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
                       onClick={() => {
                         if (free) track("organization_signup_clicked", { source: "pricing_plan" });
                       }}
-                      className={`mt-5 inline-flex h-9 items-center justify-center rounded-full px-3.5 text-[13px] font-semibold transition-colors ${
+                      className={`mt-5 inline-flex h-9 items-center justify-center rounded-full px-3.5 text-xs font-semibold transition-colors ${
                         featured
                           ? "bg-brand-600 text-white hover:bg-brand-700"
                           : "border border-line text-ink hover:border-ink"
@@ -177,7 +177,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
             </ul>
           )}
 
-          <p className="mt-6 text-center text-[13px] text-muted">
+          <p className="mt-6 text-center text-xs text-muted">
             Nonprofits and student communities get 50% off any paid plan, and
             programs in South Asia are billed in local currency.{" "}
             <Link href="/pricing" className="font-semibold text-ink underline-offset-4 hover:underline">

@@ -49,12 +49,12 @@ export default async function PricingPage({
           <div className="grid lg:grid-cols-[.7fr_1.3fr]">
             <div className="relative overflow-hidden border-b border-white/12 p-7 sm:p-10 lg:border-b-0 lg:border-r">
               <div className="absolute -left-20 top-10 h-56 w-56 rounded-full bg-brand-500/20 blur-3xl" />
-              <div className="relative"><p className="text-xs font-semibold uppercase tracking-[.16em] text-brand-300">Your next step</p><h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">Starting something new, or joining something already running?</h2><p className="mt-5 text-sm leading-7 text-brand-100/68">Choose the path that matches your situation. Public registration creates a new organization. Invitations add people to an existing workspace.</p></div>
+              <div className="relative"><p className="text-xs font-semibold uppercase tracking-[.16em] text-brand-300">Your next step</p><h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Starting something new, or joining something already running?</h2><p className="mt-5 text-sm leading-7 text-brand-100/68">Choose the path that matches your situation. Public registration creates a new organization. Invitations add people to an existing workspace.</p></div>
             </div>
             <div className="grid sm:grid-cols-2">
               <article className="group bg-brand-100 p-7 text-brand-950 sm:p-9">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-brand-700 shadow-sm"><Building2 size={21} /></span>
-                <p className="mt-7 text-[10px] font-semibold uppercase tracking-[.14em] text-brand-700">I run the program</p>
+                <p className="mt-7 text-2xs font-semibold uppercase tracking-[.14em] text-brand-700">I run the program</p>
                 <h3 className="mt-2 text-2xl font-semibold">Create a new organization</h3>
                 <p className="mt-3 text-sm leading-6 text-brand-900/72">Set up a fresh Pathment workspace for your mentorship or learning program.</p>
               <TrackedLink
@@ -68,7 +68,7 @@ export default async function PricingPage({
             </article>
               <article className="border-t border-white/12 p-7 sm:border-l sm:border-t-0 sm:p-9">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/8 text-brand-300"><LogIn size={21} /></span>
-                <p className="mt-7 text-[10px] font-semibold uppercase tracking-[.14em] text-brand-300">My organization uses Pathment</p>
+                <p className="mt-7 text-2xs font-semibold uppercase tracking-[.14em] text-brand-300">My organization uses Pathment</p>
                 <h3 className="mt-2 text-2xl font-semibold">Sign in or use your invitation</h3>
                 <p className="mt-3 text-sm leading-6 text-brand-100/68">Sign in globally. If you are new, open the secure invitation your administrator sent.</p>
                 <TrackedLink href={APP_LOGIN_URL} eventName="login_clicked" eventProperties={{ source: "pricing" }} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-brand-200">Sign in to Pathment <ArrowRight size={16} /></TrackedLink>

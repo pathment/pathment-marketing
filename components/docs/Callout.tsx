@@ -36,7 +36,7 @@ export function Callout({
   return (
     <aside
       aria-label={title ?? style.label}
-      className={`flex gap-3.5 rounded-xl border px-4 py-3.5 text-[0.95rem] leading-7 sm:px-5 sm:py-4 ${style.box}`}
+      className={`flex gap-3.5 rounded-xl border px-4 py-3.5 text-base leading-7 sm:px-5 sm:py-4 ${style.box}`}
     >
       <Icon className={`mt-1 h-[1.1rem] w-[1.1rem] shrink-0 ${style.iconClass}`} aria-hidden />
       <div className="min-w-0 [&>*+*]:mt-2 [&_p]:max-w-none">

@@ -300,7 +300,7 @@ export default function WebhookEventsPage() {
           </H2>
           <p>{event.summary}</p>
           {event.personal ? (
-            <p className="text-[0.9rem] text-muted">Contains personal data.</p>
+            <p className="text-sm text-muted">Contains personal data.</p>
           ) : null}
           <ParamTable title="data" kind="attributes" params={event.params} />
         </RefSplit>

@@ -22,16 +22,16 @@ export function HomeFaq() {
       <div className="shell py-16 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+            <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">
               Questions
             </p>
             <h2
               id="faq-heading"
-              className="mt-3 font-serif text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.1] tracking-[-0.025em] text-ink"
+              className="text-section mt-3 text-ink"
             >
               Before you ask us.
             </h2>
-            <p className="mt-4 text-[15px] leading-7 text-muted">
+            <p className="mt-4 text-base leading-7 text-muted">
               Still unsure about something?{" "}
               <Link
                 href="/contact"
@@ -58,7 +58,7 @@ export function HomeFaq() {
                         onClick={() => setOpen(isOpen ? null : index)}
                         className="group flex w-full items-start justify-between gap-6 py-5 text-left"
                       >
-                        <span className="text-[1.02rem] font-semibold tracking-tight text-ink transition-colors group-hover:text-ink/70">
+                        <span className="text-base font-semibold tracking-tight text-ink transition-colors group-hover:text-ink/70">
                           {item.question}
                         </span>
                         <span
@@ -80,7 +80,7 @@ export function HomeFaq() {
                       id={`faq-panel-${index}`}
                       aria-labelledby={`faq-control-${index}`}
                       hidden={!isOpen}
-                      className="max-w-2xl pb-6 pr-10 text-[15px] leading-7 text-muted"
+                      className="max-w-2xl pb-6 pr-10 text-base leading-7 text-muted"
                     >
                       {item.answer}
                     </dd>

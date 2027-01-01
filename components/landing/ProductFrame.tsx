@@ -34,7 +34,7 @@ export function ProductFrame({
           <span className="h-2.5 w-2.5 rounded-full bg-brand-950/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-brand-950/15" />
         </div>
-        <span className="mx-auto truncate rounded-md bg-white px-3 py-1 text-[11px] text-muted ring-1 ring-line">
+        <span className="mx-auto truncate rounded-md bg-white px-3 py-1 text-2xs text-muted ring-1 ring-line">
           {title}
         </span>
         <span className="w-10" aria-hidden />
