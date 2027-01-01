@@ -115,7 +115,7 @@ export function Card({
           aria-hidden
         />
       </span>
-      <span className="mt-1.5 text-[0.9rem] leading-6 text-muted">{children}</span>
+      <span className="mt-1.5 text-sm leading-6 text-muted">{children}</span>
     </Link>
   );
 }

@@ -10,7 +10,7 @@ export function MethodBadge({ method, size = "md" }: { method: HttpMethod; size?
   return (
     <span
       className={`inline-flex shrink-0 items-center rounded-md font-mono font-semibold ring-1 ring-inset ${
-        size === "sm" ? "px-1.5 py-px text-[9.5px] tracking-wide" : "px-2 py-0.5 text-[11.5px] tracking-wide"
+        size === "sm" ? "px-1.5 py-px text-2xs tracking-wide" : "px-2 py-0.5 text-2xs tracking-wide"
       } ${methodStyles[method]}`}
     >
       {method}
@@ -23,7 +23,7 @@ export function Endpoint({ method, path }: { method: HttpMethod; path: string })
   return (
     <div className="flex max-w-full items-center gap-3 overflow-x-auto rounded-xl border border-line bg-surface px-3.5 py-2.5">
       <MethodBadge method={method} />
-      <code className="!border-0 !bg-transparent !p-0 font-mono text-[0.9rem] whitespace-nowrap text-[var(--docs-heading)]">
+      <code className="!border-0 !bg-transparent !p-0 font-mono text-sm whitespace-nowrap text-[var(--docs-heading)]">
         {path.split(/(\{[^}]+\})/g).map((part, index) =>
           part.startsWith("{") ? (
             <span key={index} className="text-[var(--docs-link)]">

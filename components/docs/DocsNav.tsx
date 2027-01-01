@@ -12,7 +12,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label="Documentation" className="space-y-8">
       {docsNav.map((group) => (
         <div key={group.title}>
-          <p className="mb-2 px-3 font-mono text-[10.5px] font-medium tracking-[0.16em] text-muted uppercase">
+          <p className="mb-2 px-3 text-2xs font-medium tracking-[0.16em] text-muted uppercase">
             {group.title}
           </p>
           <ul className="space-y-px">
@@ -24,7 +24,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
                     href={page.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between gap-2 rounded-lg px-3 py-[0.4rem] text-[0.875rem] leading-6 transition-colors ${
+                    className={`flex items-center justify-between gap-2 rounded-lg px-3 py-[0.4rem] text-sm leading-6 transition-colors ${
                       active
                         ? "bg-brand-50 font-semibold text-brand-700 dark:bg-brand-400/10 dark:text-brand-300"
                         : "text-[var(--docs-body)] hover:bg-soft hover:text-ink"

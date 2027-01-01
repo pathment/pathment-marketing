@@ -27,7 +27,7 @@ export function ParamTable({
   return (
     <div>
       {title ? (
-        <p className="mb-1 border-b border-line pb-2.5 text-[0.8rem] font-semibold tracking-wide text-[var(--docs-heading)] uppercase">
+        <p className="mb-1 border-b border-line pb-2.5 text-xs font-semibold tracking-wide text-[var(--docs-heading)] uppercase">
           {title}
         </p>
       ) : null}
@@ -35,20 +35,20 @@ export function ParamTable({
         {params.map((param) => (
           <li key={param.name} className="!mt-0 max-w-none border-b border-line py-4 last:border-b-0">
             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <code className="!border-0 !bg-transparent !p-0 font-mono text-[0.875rem] font-semibold text-[var(--docs-heading)] [overflow-wrap:anywhere]">
+              <code className="!border-0 !bg-transparent !p-0 font-mono text-sm font-semibold text-[var(--docs-heading)] [overflow-wrap:anywhere]">
                 {param.name}
               </code>
               <span className="font-mono text-xs text-muted">{param.type}</span>
               {kind === "attributes" ? null : param.required ? (
-                <span className="rounded bg-amber-100 px-1.5 py-px text-[10.5px] font-semibold tracking-wide text-amber-800 uppercase dark:bg-amber-400/10 dark:text-amber-300">
+                <span className="rounded bg-amber-100 px-1.5 py-px text-2xs font-semibold tracking-wide text-amber-800 uppercase dark:bg-amber-400/10 dark:text-amber-300">
                   Required
                 </span>
               ) : (
-                <span className="text-[11px] text-muted">optional</span>
+                <span className="text-2xs text-muted">optional</span>
               )}
               {param.meta ? <span className="text-xs text-muted">· {param.meta}</span> : null}
             </div>
-            <div className="mt-1.5 text-[0.925rem] leading-7 text-[var(--docs-body)] [&_code]:text-[0.8rem] [&>p+p]:mt-2">
+            <div className="mt-1.5 text-base leading-7 text-[var(--docs-body)] [&_code]:text-xs [&>p+p]:mt-2">
               {param.description}
             </div>
           </li>

@@ -69,10 +69,10 @@ function DataCard({
       <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-soft text-accent">
         <Icon size={21} aria-hidden="true" />
       </div>
-      <h2 className="mt-5 font-display text-xl font-semibold text-ink">
+      <h2 className="mt-5 text-xl font-semibold text-ink">
         {title}
       </h2>
-      <div className="mt-3 space-y-3 text-sm leading-7 text-muted sm:text-[15px]">
+      <div className="mt-3 space-y-3 text-sm leading-7 text-muted sm:text-base">
         {children}
       </div>
     </article>
@@ -94,7 +94,7 @@ export default function AccountDeletionPage() {
               <ShieldCheck size={15} aria-hidden="true" />
               Account and data controls
             </div>
-            <h1 className="mx-auto mt-6 max-w-4xl font-display text-4xl leading-[1.08] font-semibold tracking-[-0.045em] text-ink sm:text-6xl">
+            <h1 className="text-hero mx-auto mt-6 max-w-4xl text-ink">
               Delete your Pathment account
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
@@ -130,7 +130,7 @@ export default function AccountDeletionPage() {
             </p>
             <h2
               id="deletion-steps"
-              className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+              className="mt-3 text-3xl font-semibold text-ink sm:text-4xl"
             >
               A clear, secure request process
             </h2>
@@ -153,7 +153,7 @@ export default function AccountDeletionPage() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-ink">
+                <h3 className="mt-5 text-lg font-semibold text-ink">
                   {title}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-muted">{body}</p>
@@ -225,7 +225,7 @@ export default function AccountDeletionPage() {
                   Keep your account instead
                 </p>
               </div>
-              <h2 className="mt-4 font-display text-2xl font-semibold text-ink sm:text-3xl">
+              <h2 className="mt-4 text-2xl font-semibold text-ink sm:text-3xl">
                 Request deletion of specific data
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-muted sm:text-base">

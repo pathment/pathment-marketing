@@ -171,7 +171,7 @@ export function ResponseBlock({
         <span className="flex min-w-0 items-center gap-2.5">
           <span className="truncate">{title}</span>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px] font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-2xs font-medium ${
               ok ? "bg-emerald-400/10 text-emerald-300" : "bg-rose-400/10 text-rose-300"
             }`}
           >

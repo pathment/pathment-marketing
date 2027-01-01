@@ -69,7 +69,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
             {columns.map((column) => (
               <nav key={column.heading} aria-label={column.heading}>
-                <h2 className="mb-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white/40">
+                <h2 className="mb-3 text-2xs font-semibold uppercase tracking-[0.12em] text-white/40">
                   {column.heading}
                 </h2>
                 <ul className="space-y-2">

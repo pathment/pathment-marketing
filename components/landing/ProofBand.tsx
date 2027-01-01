@@ -18,12 +18,12 @@ export function ProofBand() {
       <div className="shell py-14 lg:py-16">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+            <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">
               Proof
             </p>
             <h2
               id="proof-heading"
-              className="mt-3 flex items-center gap-3 font-serif text-[clamp(1.7rem,3vw,2.2rem)] tracking-[-0.025em] text-ink"
+              className="text-section mt-3 flex items-center gap-3 text-ink"
             >
               <Image
                 src="/brand/dev-weekends.png"
@@ -34,12 +34,12 @@ export function ProofBand() {
               />
               {proof.featured.name}
             </h2>
-            <p className="mt-3 max-w-md text-[15px] leading-6 text-muted">
+            <p className="mt-3 max-w-md text-base leading-6 text-muted">
               A real fellowship on Pathment. Pathment is standalone, built for
               any mentor-led cohort, not just this one.
             </p>
           </div>
-          <p className="text-[12px] text-muted">{proof.asOf}</p>
+          <p className="text-2xs text-muted">{proof.asOf}</p>
         </div>
 
         <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[1rem] border border-line bg-line md:grid-cols-4">
@@ -47,10 +47,10 @@ export function ProofBand() {
             <div key={metric.label} className="bg-surface px-5 py-6 sm:px-6" title={metric.note}>
               <dt className="sr-only">{metric.label}</dt>
               <dd>
-                <span className="numeric block text-[2.15rem] font-semibold tracking-[-0.04em] text-ink">
+                <span className="numeric block text-4xl font-semibold tracking-[-0.04em] text-ink">
                   <CountUp value={metric.value} />
                 </span>
-                <span className="mt-2 block text-[13px] leading-5 text-muted">
+                <span className="mt-2 block text-xs leading-5 text-muted">
                   {metric.label}
                 </span>
               </dd>
@@ -58,7 +58,7 @@ export function ProofBand() {
           ))}
         </dl>
 
-        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-muted">
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
           {proof.detail.slice(0, 4).map((item) => (
             <li key={item} className="numeric">
               {item}

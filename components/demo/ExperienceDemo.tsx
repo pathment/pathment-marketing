@@ -83,10 +83,10 @@ export function ExperienceDemo({ initialRole, initialPage, initialDevice }: { in
 
       {!chooserOpen && hasLaunched ? (
         <div className="fixed left-1/2 top-3 z-[90] flex -translate-x-1/2 items-center gap-1 rounded-2xl border border-white/15 bg-[#073d3b]/95 p-1.5 text-white shadow-2xl backdrop-blur" aria-label="Preview mode">
-          <button type="button" onClick={() => setSelectedDevice("web")} className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-[11px] font-semibold ${device === "web" ? "bg-white text-[#075e57]" : "text-white/75 hover:bg-white/10"}`}><Monitor className="h-3.5 w-3.5" />Web</button>
-          <button type="button" onClick={() => setSelectedDevice("mobile")} className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-[11px] font-semibold ${device === "mobile" ? "bg-white text-[#075e57]" : "text-white/75 hover:bg-white/10"}`}><Smartphone className="h-3.5 w-3.5" />Mobile</button>
+          <button type="button" onClick={() => setSelectedDevice("web")} className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-2xs font-semibold ${device === "web" ? "bg-white text-[#075e57]" : "text-white/75 hover:bg-white/10"}`}><Monitor className="h-3.5 w-3.5" />Web</button>
+          <button type="button" onClick={() => setSelectedDevice("mobile")} className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-2xs font-semibold ${device === "mobile" ? "bg-white text-[#075e57]" : "text-white/75 hover:bg-white/10"}`}><Smartphone className="h-3.5 w-3.5" />Mobile</button>
           <span className="mx-1 h-5 w-px bg-white/15" />
-          <button type="button" onClick={() => setChooserOpen(true)} className="rounded-xl px-3 py-2 text-[11px] font-semibold text-white/80 hover:bg-white/10">Switch role</button>
+          <button type="button" onClick={() => setChooserOpen(true)} className="rounded-xl px-3 py-2 text-2xs font-semibold text-white/80 hover:bg-white/10">Switch role</button>
         </div>
       ) : null}
 
@@ -105,7 +105,7 @@ export function ExperienceDemo({ initialRole, initialPage, initialDevice }: { in
               <div className="grid gap-5 xl:grid-cols-[.9fr_1.1fr] xl:items-end">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[.17em] text-[#00766c]">Interactive product experience</p>
-                  <h1 id="experience-title" className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-[1.08] tracking-[-.045em] sm:text-5xl">Choose a seat. Start inside the product.</h1>
+                  <h1 id="experience-title" className="text-hero mt-3 max-w-2xl">Choose a seat. Start inside the product.</h1>
                 </div>
                 <p className="max-w-2xl text-base leading-7 text-[#617773] xl:justify-self-end">Pick the perspective you care about. Then enter the complete Web workspace or the native mobile experience in one click.</p>
               </div>
@@ -119,13 +119,13 @@ export function ExperienceDemo({ initialRole, initialPage, initialDevice }: { in
               <section className="mt-4 overflow-hidden rounded-[2rem] border border-[#c5d9d2] bg-white shadow-[0_35px_100px_-55px_rgba(7,61,59,.65)]">
                 <div className="grid lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,.55fr)]">
                   <div className="relative overflow-hidden bg-[#f8fbfa] p-3 sm:p-5">
-                    <div className="mb-3 flex items-center justify-between px-1"><span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#ff8e7f]" /><i className="h-2.5 w-2.5 rounded-full bg-[#f5cf67]" /><i className="h-2.5 w-2.5 rounded-full bg-[#6dc9a6]" /></span><span className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#82948f]">Live product preview</span></div>
+                    <div className="mb-3 flex items-center justify-between px-1"><span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#ff8e7f]" /><i className="h-2.5 w-2.5 rounded-full bg-[#f5cf67]" /><i className="h-2.5 w-2.5 rounded-full bg-[#6dc9a6]" /></span><span className="text-2xs font-semibold uppercase tracking-[.14em] text-[#82948f]">Live product preview</span></div>
                     <div className="overflow-hidden rounded-xl border border-[#d9e7e2] bg-white">
                       <Image key={preview.image} src={preview.image} alt={preview.alt} width={preview.width} height={preview.height} priority sizes="(max-width: 1023px) 100vw, 68vw" className="h-auto w-full" />
                     </div>
                   </div>
                   <div className="flex flex-col bg-[#073d3b] p-6 text-white sm:p-8">
-                    <span className={`w-fit rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[.12em] ${preview.tint}`}>{preview.label} perspective</span>
+                    <span className={`w-fit rounded-full px-2.5 py-1 text-2xs font-semibold uppercase tracking-[.12em] ${preview.tint}`}>{preview.label} perspective</span>
                     <h2 className="mt-5 text-2xl font-semibold leading-tight">{preview.title}</h2>
                     <p className="mt-4 text-sm leading-7 text-white/67">{preview.copy}</p>
                     <ul className="mt-6 space-y-3 text-sm text-white/78">

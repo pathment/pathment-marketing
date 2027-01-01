@@ -48,7 +48,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
 
   return (
     <nav aria-label="On this page">
-      <p className="mb-3 font-mono text-[10.5px] font-medium tracking-[0.16em] text-muted uppercase">
+      <p className="mb-3 text-2xs font-medium tracking-[0.16em] text-muted uppercase">
         On this page
       </p>
       <ul className="space-y-px border-l border-line">
@@ -59,7 +59,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
               <a
                 href={`#${item.id}`}
                 aria-current={active ? "location" : undefined}
-                className={`-ml-px block border-l py-1 text-[0.8rem] leading-5 transition-colors ${
+                className={`-ml-px block border-l py-1 text-xs leading-5 transition-colors ${
                   item.level === 3 ? "pl-6" : "pl-3.5"
                 } ${
                   active

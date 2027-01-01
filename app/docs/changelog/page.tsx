@@ -9,7 +9,7 @@ export const metadata = docsMetadata(HREF);
 
 function Tag({ children }: { children: string }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-brand-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-brand-700 dark:bg-brand-400/10 dark:text-brand-300">
+    <span className="inline-flex items-center rounded-full bg-brand-50 px-2.5 py-0.5 font-mono text-2xs font-medium text-brand-700 dark:bg-brand-400/10 dark:text-brand-300">
       {children}
     </span>
   );

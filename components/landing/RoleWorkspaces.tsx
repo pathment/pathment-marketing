@@ -40,12 +40,12 @@ export function RoleWorkspaces() {
     >
       <div className="shell relative grid gap-8 py-14 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1.5fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-10 lg:py-20">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+          <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">
             Roles
           </p>
           <h2
             id="workspaces-heading"
-            className="mt-3 font-serif text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.12] tracking-[-0.025em] text-ink"
+            className="text-section mt-3 text-ink"
           >
             A workspace that works for everyone in your program.
           </h2>
@@ -110,7 +110,7 @@ export function RoleWorkspaces() {
         </div>
 
         <div className="lg:col-start-1 lg:row-start-2">
-          <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+          <h3 className="text-lg font-semibold text-ink">
             {workspace.audience}
           </h3>
           <ul className="mt-4 space-y-3">
@@ -147,7 +147,7 @@ export function RoleWorkspaces() {
             />
           </div>
           <div className="flex-1 text-center sm:text-left">
-            <p className="font-display text-lg font-semibold tracking-tight text-ink">
+            <p className="text-lg font-semibold text-ink">
               Every role, on the same record, from an Android phone.
             </p>
             <p className="mt-1 text-sm leading-6 text-muted">
@@ -159,7 +159,7 @@ export function RoleWorkspaces() {
             <GooglePlayButton source="roles_android_row" />
             <Link
               href="/demo?device=mobile"
-              className="text-[13px] font-semibold text-ink underline-offset-4 hover:underline"
+              className="text-xs font-semibold text-ink underline-offset-4 hover:underline"
             >
               Try it in your browser
             </Link>

@@ -27,7 +27,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
         <div className="min-w-0 flex-1">{children}</div>
       </div>
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-5 py-8 text-[0.8rem] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} Pathment. Questions about the API? We read every message.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/" className="hover:text-ink">

@@ -60,11 +60,11 @@ export function ProductShowcase() {
         <div className="max-w-2xl">
           <h2
             id="product-heading"
-            className="font-serif text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.025em] text-ink"
+            className="text-section text-ink"
           >
             Where programs get stuck, and the screen that clears it.
           </h2>
-          <p className="mt-4 max-w-lg text-[15px] leading-7 text-muted">
+          <p className="mt-4 max-w-lg text-base leading-7 text-muted">
             Four delays that slow a mentor-led cohort down, and what admins,
             mentors and mentees open to get past them.
           </p>
@@ -95,10 +95,10 @@ export function ProductShowcase() {
                 />
               </div>
               <div>
-                <h3 className="text-[1.15rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
+                <h3 className="text-lg font-semibold leading-snug tracking-[-0.02em] text-ink">
                   {item.problem}
                 </h3>
-                <p className="mt-2 max-w-[58ch] text-[15px] leading-7 text-muted">
+                <p className="mt-2 max-w-[58ch] text-base leading-7 text-muted">
                   {item.answer}
                 </p>
               </div>

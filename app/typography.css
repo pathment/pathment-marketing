@@ -1,0 +1,111 @@
+/*
+ * Typography system: the only place that defines fonts, sizes and heading styles.
+ *
+ * Tailwind's own size names (text-xs … text-3xl) are mapped here, so a component
+ * that uses them already follows the scale. Do not write text-[13px] or set
+ * font-family in a component; add or change a token here instead.
+ *
+ *   text-hero        40–64px / 700   the one headline on a public landing page
+ *   text-section     28–40px / 600   section heading, public page title
+ *   text-title       24–32px / 600   page title inside the product demo (h1)
+ *   text-2xl, xl     24, 20px        subheading (h2)
+ *   text-card-title  18px / 600      card heading (h3)
+ *   text-lead        16–17px         introduction under a heading
+ *   text-base        16px            body text
+ *   text-sm          14px            navigation, buttons, labels, tables
+ *   text-xs          13px            supporting text
+ *   text-2xs         12px            badges, counters and chart ticks only
+ *
+ * h1–h4 get their style from the base layer below, so a bare heading is correct.
+ */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-lg--letter-spacing: -0.015em;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-xl--letter-spacing: -0.02em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-2xl--letter-spacing: -0.025em;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-3xl--letter-spacing: -0.03em;
+
+  --text-lead: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  --text-lead--line-height: 1.65;
+  --text-card-title: 1.125rem;
+  --text-card-title--line-height: 1.4;
+  --text-card-title--letter-spacing: -0.015em;
+  --text-card-title--font-weight: 600;
+  --text-title: clamp(1.5rem, 1.1rem + 1.5vw, 2rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 600;
+  --text-section: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.03em;
+  --text-section--font-weight: 600;
+  --text-hero: clamp(2.5rem, 1.75rem + 3vw, 4rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.04em;
+  --text-hero--font-weight: 700;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    letter-spacing: var(--text-title--letter-spacing);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    letter-spacing: var(--text-xl--letter-spacing);
+  }
+
+  h3 {
+    font-size: var(--text-card-title);
+    line-height: var(--text-card-title--line-height);
+    letter-spacing: var(--text-card-title--letter-spacing);
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}

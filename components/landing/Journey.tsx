@@ -66,7 +66,7 @@ function Stage({ index }: { index: number }) {
   const chapter = chapters[index];
   return (
     <div className="rounded-3xl border border-line bg-[var(--lp-tint)] p-3 sm:p-4">
-      <div className="mb-3 flex items-center justify-between px-1 text-[12px] font-medium text-muted">
+      <div className="mb-3 flex items-center justify-between px-1 text-2xs font-medium text-muted">
         <span>Spring 2026 Cohort</span>
         <span className="numeric">
           Step {index + 1} of {chapters.length}
@@ -113,16 +113,16 @@ export function Journey() {
     <section id="how-it-works" aria-labelledby="how-it-works-heading" className="scroll-mt-20 border-b border-line bg-white">
       <div className="shell py-16 lg:py-24">
         <div className="max-w-2xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+          <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">
             How it works
           </p>
           <h2
             id="how-it-works-heading"
-            className="mt-3 font-serif text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.1] tracking-[-0.025em] text-ink"
+            className="text-section mt-3 text-ink"
           >
             One cohort, from application to certificate.
           </h2>
-          <p className="mt-4 text-[15px] leading-7 text-muted">
+          <p className="mt-4 text-base leading-7 text-muted">
             Follow the Spring 2026 cohort through Pathment. Every step lands on
             the same record, so nothing is copied between tools.
           </p>
@@ -144,7 +144,7 @@ export function Journey() {
                 >
                   <span
                     aria-hidden
-                    className={`absolute left-0 top-0 hidden h-8 w-8 place-items-center rounded-full border text-[12px] font-bold transition-colors duration-300 lg:top-1/2 lg:grid lg:-translate-y-1/2 ${
+                    className={`absolute left-0 top-0 hidden h-8 w-8 place-items-center rounded-full border text-2xs font-bold transition-colors duration-300 lg:top-1/2 lg:grid lg:-translate-y-1/2 ${
                       current
                         ? "border-brand-600 bg-brand-600 text-white"
                         : "border-line bg-white text-muted"
@@ -153,16 +153,16 @@ export function Journey() {
                     {index + 1}
                   </span>
                   <div className={`transition-opacity duration-300 lg:opacity-40 ${current ? "lg:!opacity-100" : ""}`}>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">
                       {String(index + 1).padStart(2, "0")} · {chapter.kicker}
                     </p>
-                    <h3 className="mt-2 font-serif text-[1.5rem] font-normal leading-tight tracking-[-0.02em] text-ink">
+                    <h3 className="mt-2 text-2xl leading-tight text-ink">
                       {chapter.title}
                     </h3>
-                    <p className="mt-3 max-w-md text-[15px] leading-7 text-muted">{chapter.body}</p>
+                    <p className="mt-3 max-w-md text-base leading-7 text-muted">{chapter.body}</p>
                     <ul className="mt-4 space-y-2">
                       {chapter.points.map((point) => (
-                        <li key={point} className="flex gap-2.5 text-[14px] text-ink/85">
+                        <li key={point} className="flex gap-2.5 text-sm text-ink/85">
                           <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.75} />
                           {point}
                         </li>
@@ -215,7 +215,7 @@ export function Journey() {
           id="audiences"
           className="mt-16 flex scroll-mt-24 flex-col items-center gap-4 border-t border-line pt-8 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8"
         >
-          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+          <span className="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">
             Built for
           </span>
           {audiences.map((audience) => (

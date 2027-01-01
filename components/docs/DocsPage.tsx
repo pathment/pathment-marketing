@@ -44,7 +44,7 @@ export function DocsPage({
       <main id="main-content" className="min-w-0 flex-1 px-5 pt-8 pb-20 sm:px-8 lg:px-12 lg:pt-12">
         <div className={`mx-auto ${reference ? "max-w-[76rem]" : "max-w-[46rem]"}`}>
           <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-1.5 text-[0.8rem] text-muted">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
               <li>
                 <Link href="/docs" className="hover:text-ink">
                   Docs
@@ -68,16 +68,16 @@ export function DocsPage({
           </nav>
 
           <header className="max-w-[46rem]">
-            <h1 className="font-display text-[2rem] leading-[1.15] font-semibold tracking-[-0.035em] text-[var(--docs-heading)] sm:text-[2.5rem]">
+            <h1 className="text-section text-[var(--docs-heading)]">
               {page.title}
             </h1>
-            <p className="mt-4 text-[1.075rem] leading-8 text-muted sm:text-[1.15rem]">{lead ?? page.description}</p>
+            <p className="mt-4 text-lg leading-8 text-muted">{lead ?? page.description}</p>
           </header>
 
           <article className="docs-prose mt-10">{children}</article>
 
           <footer className="mt-16 border-t border-line pt-6">
-            <p className="text-[0.8rem] text-muted">
+            <p className="text-xs text-muted">
               Last updated <time dateTime={page.updated}>{formatDate(page.updated)}</time>
             </p>
             {prev || next ? (

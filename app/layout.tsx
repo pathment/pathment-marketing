@@ -1,49 +1,6 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { fontVariables } from "../lib/fonts";
 import "./globals.css";
-
-/*
- * Fonts are self-hosted (latin subset, variable where available) so builds
- * never depend on reaching Google Fonts. Source: fonts.google.com, all SIL
- * Open Font License.
- */
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  weight: "300 700",
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const sora = localFont({
-  src: "./fonts/sora-latin.woff2",
-  weight: "400 700",
-  variable: "--font-sora",
-  display: "swap",
-});
-
-const instrumentSerif = localFont({
-  src: [
-    { path: "./fonts/instrument-serif-latin.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/instrument-serif-italic-latin.woff2", weight: "400", style: "italic" },
-  ],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-/** Bold editorial serif for section headings and proof figures. */
-const fraunces = localFont({
-  src: "./fonts/fraunces-latin.woff2",
-  weight: "600 700",
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const jetbrainsMono = localFont({
-  src: "./fonts/jetbrains-mono-latin.woff2",
-  weight: "400 500",
-  variable: "--font-jetbrains",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -97,8 +54,8 @@ export default function RootLayout({
       data-theme="light"
       suppressHydrationWarning
       // Font variables live on <html> so the theme tokens defined on :root
-      // (--font-sans, --font-display, ...) can resolve them.
-      className={`${inter.variable} ${sora.variable} ${instrumentSerif.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
+      // (--font-sans, --font-mono) can resolve them.
+      className={fontVariables}
     >
       <body suppressHydrationWarning>
         <a

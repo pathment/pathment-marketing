@@ -54,7 +54,7 @@ export function DocsSearch() {
       >
         <Search className="h-4 w-4 shrink-0" aria-hidden />
         <span className="flex-1 truncate">Search docs</span>
-        <kbd className="rounded border border-line bg-surface px-1.5 py-px font-mono text-[10.5px] text-muted">
+        <kbd className="rounded border border-line bg-surface px-1.5 py-px font-mono text-2xs text-muted">
           {isMac ? "⌘K" : "Ctrl K"}
         </kbd>
       </button>
@@ -157,7 +157,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
             aria-activedescendant={results[activeIndex] ? `${listId}-${activeIndex}` : undefined}
             autoComplete="off"
             spellCheck={false}
-            className="h-14 min-w-0 flex-1 bg-transparent text-[0.975rem] text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+            className="h-14 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="button"
@@ -171,7 +171,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
 
         <div className="docs-scroll min-h-0 overflow-y-auto p-2">
           {!query.trim() ? (
-            <p className="px-3 pt-2 pb-1.5 font-mono text-[10.5px] tracking-[0.16em] text-muted uppercase">
+            <p className="px-3 pt-2 pb-1.5 text-2xs tracking-[0.16em] text-muted uppercase">
               Popular pages
             </p>
           ) : null}
@@ -218,7 +218,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        <div className="hidden items-center gap-4 border-t border-line px-4 py-2.5 text-[11px] text-muted sm:flex">
+        <div className="hidden items-center gap-4 border-t border-line px-4 py-2.5 text-2xs text-muted sm:flex">
           <span>
             <kbd className="font-mono">↑</kbd> <kbd className="font-mono">↓</kbd> to move
           </span>
