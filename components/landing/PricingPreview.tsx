@@ -57,7 +57,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
   const { plans, state, retry } = usePublishedPlans(initialPlans);
 
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="scroll-mt-20 bg-[#fafafa]">
+    <section id="pricing" aria-labelledby="pricing-heading" className="scroll-mt-20 bg-soft">
       <div className="shell py-14 lg:py-20">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
           <div>
@@ -79,7 +79,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
           <ul className="space-y-2 lg:justify-self-end">
             {assurances.map((item) => (
               <li key={item} className="flex gap-2 text-[13px] leading-5 text-ink/80">
-                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" strokeWidth={2.75} />
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.75} />
                 {item}
               </li>
             ))}
@@ -122,7 +122,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
                     key={plan.id}
                     className={`relative flex flex-col rounded-2xl border bg-white p-5 ${
                       featured
-                        ? "border-[#0a0a0a] shadow-[0_24px_50px_-34px_rgba(15,23,42,0.45)]"
+                        ? "border-brand-600 shadow-[0_24px_50px_-34px_rgba(15,23,42,0.45)]"
                         : "border-line"
                     }`}
                   >
@@ -132,7 +132,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
                         {plan.name}
                       </h3>
                       {featured ? (
-                        <span className="rounded-full bg-[#0a0a0a] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                           Most popular
                         </span>
                       ) : null}
@@ -152,7 +152,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
                     <ul className="mt-3 flex-1 space-y-2">
                       {highlights(plan).map((line) => (
                         <li key={line} className="flex gap-2 text-[13px] text-ink/85">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" strokeWidth={2.75} />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.75} />
                           {line}
                         </li>
                       ))}
@@ -165,7 +165,7 @@ export function PricingPreview({ initialPlans }: { initialPlans?: Plan[] | null 
                       }}
                       className={`mt-5 inline-flex h-9 items-center justify-center rounded-full px-3.5 text-[13px] font-semibold transition-colors ${
                         featured
-                          ? "bg-[#0a0a0a] text-white hover:bg-[#262626]"
+                          ? "bg-brand-600 text-white hover:bg-brand-700"
                           : "border border-line text-ink hover:border-ink"
                       }`}
                     >

@@ -56,17 +56,6 @@ export function ProofBand() {
               </dd>
             </div>
           ))}
-          <div className="bg-surface px-5 py-6 sm:px-6">
-            <dt className="sr-only">Certificates issued</dt>
-            <dd>
-              <span className="numeric block text-[2.15rem] font-semibold tracking-[-0.04em] text-ink">
-                519
-              </span>
-              <span className="mt-2 block text-[13px] leading-5 text-muted">
-                certificates issued
-              </span>
-            </dd>
-          </div>
         </dl>
 
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-muted">

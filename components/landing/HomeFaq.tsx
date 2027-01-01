@@ -64,7 +64,7 @@ export function HomeFaq() {
                         <span
                           className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-colors ${
                             isOpen
-                              ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
+                              ? "border-brand-600 bg-brand-600 text-white"
                               : "border-line text-ink"
                           }`}
                         >

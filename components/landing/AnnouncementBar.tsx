@@ -60,7 +60,7 @@ export function AnnouncementBar() {
   if (hidden) return null;
 
   return (
-    <div className="relative z-[60] border-b border-line bg-[#fafafa]">
+    <div className="relative z-[60] border-b border-line bg-soft">
       <div className="shell flex items-center justify-center gap-3 py-2.5 pr-10 text-center sm:pr-12">
         <p className="text-[13px] leading-5 text-ink/75">
           <span className="mr-2 hidden items-center gap-1.5 rounded-full border border-line bg-white px-2 py-0.5 align-[1px] font-mono text-[10px] uppercase tracking-[0.12em] text-ink sm:inline-flex">

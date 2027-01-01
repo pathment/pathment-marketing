@@ -49,7 +49,7 @@ export function ReplaceStack() {
 
         <div className="mt-12 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6">
           <Reveal>
-            <div className="h-full rounded-[1.1rem] border border-line bg-[#fafafa] p-6 sm:p-8">
+            <div className="h-full rounded-[1.1rem] border border-line bg-soft p-6 sm:p-8">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                 Today
               </p>
@@ -79,14 +79,14 @@ export function ReplaceStack() {
           </div>
 
           <Reveal delay={0.1}>
-            <div className="h-full rounded-[1.1rem] border border-line bg-[#0a0a0a] p-6 sm:p-8">
+            <div className="h-full rounded-[1.1rem] border border-line bg-brand-950 p-6 sm:p-8">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
                 With Pathment
               </p>
               <ul className="mt-5 space-y-3">
                 {after.map((item) => (
                   <li key={item} className="flex items-center gap-3 text-[14.5px] text-white">
-                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white text-[#0a0a0a]">
+                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white text-brand-950">
                       <Check className="h-3 w-3" strokeWidth={3.5} />
                     </span>
                     {item}

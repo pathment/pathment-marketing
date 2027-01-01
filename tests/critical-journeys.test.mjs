@@ -101,11 +101,12 @@ test("product screenshots stay unoptimized and the header brand returns home to 
   const workspaces = await source("components/landing/RoleWorkspaces.tsx");
   const brand = await source("components/landing/Brand.tsx");
   const navbar = await source("components/landing/Navbar.tsx");
-  assert.match(hero, /unoptimized/);
+  assert.match(await source("components/landing/ProductFrame.tsx"), /unoptimized: true/);
+  assert.match(hero, /<ProductFrame/);
   assert.match(workspaces, /unoptimized/);
   assert.match(brand, /window\.scrollTo\(\{ top: 0, behavior: "smooth" \}\)/);
   assert.match(brand, /window\.history\.replaceState\(null, "", "\/"\)/);
-  assert.match(navbar, /<Brand scrollToTop inverse \/>/);
+  assert.match(navbar, /<Brand scrollToTop \/>/);
 });
 
 test("published metrics stay traceable to a verification date", async () => {

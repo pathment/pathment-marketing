@@ -8,7 +8,7 @@ import { TrackedLink } from "./TrackedLink";
 
 /**
  * YC-style hero (Context / Conduit): white field, short claim, black CTAs,
- * and a real mentor cockpit screenshot from the demo workspace.
+ * and a real clan review screen on fictional demo data.
  */
 export function Hero() {
   const members = proof.metrics[0];
@@ -71,33 +71,32 @@ export function Hero() {
           </TrackedLink>
         </div>
 
-        <p className="mt-4 text-[13px] text-muted">
+        <p className="mt-4 text-balance text-[13px] text-muted">
           Free Community plan · No card · Demo without signing up
         </p>
 
-        <div className="relative mx-auto mt-14 max-w-[68rem] pb-4 sm:mt-16">
+        <div className="relative mx-auto mt-14 max-w-[68rem] pb-4 sm:mt-16 lg:pb-12">
           <div
             aria-hidden
             className="absolute inset-x-8 -bottom-6 h-24 rounded-[40%] bg-[radial-gradient(ellipse_at_center,rgba(0,118,108,0.18),transparent_70%)] blur-2xl"
           />
           <div className="relative text-left">
             <ProductFrame
-              src="/product/mentor-dashboard.png"
-              alt="Pathment mentor cockpit with cohort stats, review queue and next check-ins."
-              width={1424}
-              height={900}
-              title="app.pathment.me · mentor cockpit"
+              desktop={{ src: "/product/screens/clan-review.webp", width: 2720, height: 1720 }}
+              compact={{ src: "/product/screens/clan-review-compact.webp", width: 1448, height: 1196 }}
+              alt="Pathment clan review: a mentor works through the clan one person at a time, with attendance, progress and submissions waiting for a decision."
+              title="app.pathment.me · clan review"
               priority
             />
           </div>
 
-          <div className="pointer-events-none absolute -right-2 -bottom-4 hidden w-[22%] max-w-[11rem] lg:block xl:-right-6">
+          <div className="pointer-events-none absolute -right-6 bottom-4 hidden w-[15%] max-w-[10rem] lg:block xl:-right-24">
             <div className="overflow-hidden rounded-[1.4rem] border-[5px] border-[#14171c] bg-[#14171c] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)]">
               <Image
-                src="/mobile/hero-mentor-home.webp"
+                src="/mobile/app-mentor-home.webp"
                 alt="Pathment Android app mentor home"
-                width={600}
-                height={1285}
+                width={824}
+                height={1784}
                 unoptimized
                 className="h-auto w-full"
               />

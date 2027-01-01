@@ -1,67 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Building2, Check, GraduationCap, HeartHandshake, Users } from "lucide-react";
-import {
-  AdmissionsArt,
-  InsightsArt,
-  RecognitionArt,
-  ReviewQueueArt,
-  RoadblockArt,
-  RoadmapArt,
-} from "./JourneyArt";
-
-/** One applicant's AI review, as the intake screen shows it. Illustrative. */
-function IntakeReviewArt() {
-  const checks = ["Assessment: level 2, 18 of 20", "Video answers: proctored, no flags", "GitHub: projects match the answers"];
-  return (
-    <div className="rounded-xl border border-black/5 bg-white p-3 shadow-[0_10px_24px_-18px_rgba(7,42,32,0.5)] dark:border-white/10 dark:bg-[#111413]">
-      <div className="flex items-center justify-between">
-        <p className="text-[11px] font-semibold text-ink">AI review · Maya Patel</p>
-        <span className="rounded-full bg-[var(--lp-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--lp-green)]">
-          Suggests accept
-        </span>
-      </div>
-      <ul className="mt-2 space-y-1.5">
-        {checks.map((check) => (
-          <li key={check} className="flex items-center gap-2 text-[11px] text-ink/85">
-            <Check className="h-3 w-3 shrink-0 text-[var(--lp-green)]" strokeWidth={3} />
-            {check}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-[10px] text-muted">An admin makes the decision.</p>
-    </div>
-  );
-}
-
-/** Two clans of the same fictional cohort the rest of the story follows. */
-function ClansArt() {
-  const clans = [
-    { name: "MERN Fellows", lead: "Aisha Khan", count: 20 },
-    { name: "Node Guild", lead: "Omar Farooq", count: 6 },
-  ];
-  return (
-    <div className="rounded-xl border border-black/5 bg-white p-3 shadow-[0_10px_24px_-18px_rgba(7,42,32,0.5)] dark:border-white/10 dark:bg-[#111413]">
-      <p className="text-[11px] font-semibold text-ink">Your clans</p>
-      <ul className="mt-2 divide-y divide-line">
-        {clans.map((clan) => (
-          <li key={clan.name} className="flex items-center justify-between py-2">
-            <span>
-              <span className="block text-[12px] font-semibold text-ink">{clan.name}</span>
-              <span className="block text-[10.5px] text-muted">
-                {clan.lead} · {clan.count} mentees
-              </span>
-            </span>
-            <span className="rounded-full bg-[var(--lp-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--lp-green)]">
-              Placed
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 interface Chapter {
   id: string;
@@ -69,7 +10,9 @@ interface Chapter {
   title: string;
   body: string;
   points: string[];
-  art: ReactNode;
+  /** A close-up of the real app on fictional demo data, 1520 by 1140. */
+  screen: string;
+  alt: string;
 }
 
 const chapters: Chapter[] = [
@@ -79,12 +22,8 @@ const chapters: Chapter[] = [
     title: "Applications in, honestly assessed.",
     body: "Share an apply link. Each applicant takes the assessment for their level, and AI review reads their GitHub before you do.",
     points: ["Apply links and assessments by level", "Proctored video and audio answers", "AI review you can always overrule"],
-    art: (
-      <div className="space-y-3">
-        <AdmissionsArt />
-        <IntakeReviewArt />
-      </div>
-    ),
+    screen: "/product/screens/step-applicant.webp",
+    alt: "An applicant's answers open in Pathment, with buttons to reject, mark as maybe or accept.",
   },
   {
     id: "place",
@@ -92,12 +31,8 @@ const chapters: Chapter[] = [
     title: "Cohorts out, in mentor-led clans.",
     body: "Accept the strongest applicants and place them in one step. Every mentee lands in a small clan with a roadmap and one obvious next task.",
     points: ["Accept, invite and place in one flow", "Small clans with a named mentor", "Roadmaps that move on approval"],
-    art: (
-      <div className="space-y-3">
-        <ClansArt />
-        <RoadmapArt />
-      </div>
-    ),
+    screen: "/product/screens/step-placement.webp",
+    alt: "Five accepted applicants, each with a suggested clan, its mentor and the seats left, ready to place together.",
   },
   {
     id: "review",
@@ -105,12 +40,8 @@ const chapters: Chapter[] = [
     title: "Every submission gets a reviewer.",
     body: "Mentors open to whoever has waited longest and approve or ask for changes on the work itself. Roadblocks reach the program lead before they become dropouts.",
     points: ["A review queue ranked by waiting time", "Feedback attached to the work", "Roadblocks escalate on their own"],
-    art: (
-      <div className="space-y-3">
-        <ReviewQueueArt />
-        <RoadblockArt />
-      </div>
-    ),
+    screen: "/product/screens/step-queue.webp",
+    alt: "A mentor's approvals queue, oldest first, with four submissions waiting between nine hours and three days.",
   },
   {
     id: "prove",
@@ -118,12 +49,8 @@ const chapters: Chapter[] = [
     title: "Outcomes with the evidence attached.",
     body: "Certificates and badges come from approved work. Completion and at-risk signals tell you where to spend next week, and give funders evidence, not anecdotes.",
     points: ["Certificates earned, not typed", "Completion and at-risk insights", "Reports from the decision history"],
-    art: (
-      <div className="space-y-3">
-        <RecognitionArt />
-        <InsightsArt />
-      </div>
-    ),
+    screen: "/product/screens/step-report.webp",
+    alt: "A cohort report scoring 79 out of 100, with mentees on track, on-time delivery and work quality.",
   },
 ];
 
@@ -134,17 +61,25 @@ const audiences = [
   { icon: HeartHandshake, label: "Communities & nonprofits" },
 ] as const;
 
-/** The stage behind each chapter's interface slice. */
-function Stage({ index, children }: { index: number; children: ReactNode }) {
+/** The stage behind each chapter's screen. */
+function Stage({ index }: { index: number }) {
+  const chapter = chapters[index];
   return (
-    <div className="rounded-3xl border border-line bg-[var(--lp-tint)] p-4 sm:p-5">
-      <div className="mb-4 flex items-center justify-between text-[11px] font-medium text-muted">
+    <div className="rounded-3xl border border-line bg-[var(--lp-tint)] p-3 sm:p-4">
+      <div className="mb-3 flex items-center justify-between px-1 text-[12px] font-medium text-muted">
         <span>Spring 2026 Cohort</span>
         <span className="numeric">
           Step {index + 1} of {chapters.length}
         </span>
       </div>
-      {children}
+      <Image
+        src={chapter.screen}
+        alt={chapter.alt}
+        width={1520}
+        height={1140}
+        unoptimized
+        className="h-auto w-full rounded-2xl border border-line"
+      />
     </div>
   );
 }
@@ -193,7 +128,7 @@ export function Journey() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-14">
           <ol className="relative">
             {/* The thread that ties the chapters together. */}
             <span aria-hidden className="absolute bottom-6 left-[15px] top-6 hidden w-px bg-line lg:block" />
@@ -211,7 +146,7 @@ export function Journey() {
                     aria-hidden
                     className={`absolute left-0 top-0 hidden h-8 w-8 place-items-center rounded-full border text-[12px] font-bold transition-colors duration-300 lg:top-1/2 lg:grid lg:-translate-y-1/2 ${
                       current
-                        ? "border-[#0a0a0a] bg-[#0a0a0a] text-white"
+                        ? "border-brand-600 bg-brand-600 text-white"
                         : "border-line bg-white text-muted"
                     }`}
                   >
@@ -228,14 +163,14 @@ export function Journey() {
                     <ul className="mt-4 space-y-2">
                       {chapter.points.map((point) => (
                         <li key={point} className="flex gap-2.5 text-[14px] text-ink/85">
-                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-ink" strokeWidth={2.75} />
+                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.75} />
                           {point}
                         </li>
                       ))}
                     </ul>
                     {/* Phones: the view sits with its chapter. */}
                     <div className="mt-6 lg:hidden">
-                      <Stage index={index}>{chapter.art}</Stage>
+                      <Stage index={index} />
                     </div>
                   </div>
                 </li>
@@ -257,7 +192,7 @@ export function Journey() {
                         : "pointer-events-none absolute inset-x-0 top-0 translate-y-3 opacity-0"
                     }`}
                   >
-                    <Stage index={index}>{chapter.art}</Stage>
+                    <Stage index={index} />
                   </div>
                 ))}
               </div>
@@ -266,7 +201,7 @@ export function Journey() {
                   <li
                     key={chapter.id}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                      index === active ? "w-6 bg-[#0a0a0a]" : "w-1.5 bg-line"
+                      index === active ? "w-6 bg-brand-600" : "w-1.5 bg-line"
                     }`}
                   />
                 ))}

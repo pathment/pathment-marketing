@@ -11,7 +11,7 @@ export function FinalCta() {
       className="scroll-mt-20 bg-white pb-12 lg:pb-16"
     >
       <div className="shell">
-        <div className="rounded-[1.5rem] bg-[#0a0a0a] px-6 py-14 text-center sm:px-10 lg:py-16">
+        <div className="rounded-[1.5rem] bg-brand-950 px-6 py-14 text-center sm:px-10 lg:py-16">
           <h2
             id="final-cta-heading"
             className="mx-auto max-w-[14ch] font-serif text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.03em] text-white"
@@ -27,7 +27,7 @@ export function FinalCta() {
               href="/demo"
               eventName="demo_started"
               eventProperties={{ source: "final_cta" }}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-semibold tracking-[-0.01em] text-[#0a0a0a] transition hover:bg-white/90"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-[13px] font-semibold tracking-[-0.01em] text-brand-950 transition hover:bg-white/90"
             >
               <PlayCircle className="h-3.5 w-3.5" />
               Explore live demo

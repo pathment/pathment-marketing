@@ -46,7 +46,7 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#0a0a0a] text-white">
+    <footer className="bg-brand-950 text-white">
       <div className="shell py-12 lg:py-14">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] lg:gap-14">
           <div>
